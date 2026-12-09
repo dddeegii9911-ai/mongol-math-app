@@ -1,0 +1,1834 @@
+<!DOCTYPE html>  <html lang="mn">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />  
+  <title>МатБагш AI — Математикийн сургалтын апп</title>  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>  
+  <style>  
+    :root {  
+      --primary: #4f46e5;  
+      --primary-dark: #4338ca;  
+      --primary-light: #eef2ff;  
+      --success: #10b981;  
+      --success-bg: #ecfdf5;  
+      --danger: #ef4444;  
+      --danger-bg: #fef2f2;  
+      --warning: #f59e0b;  
+      --warning-bg: #fffbeb;  
+      --bg: #f8fafc;  
+      --card: #ffffff;  
+      --text: #0f172a;  
+      --muted: #64748b;  
+      --border: #e2e8f0;  
+      --radius: 16px;  
+    }  * {  
+  box-sizing: border-box;  
+  -webkit-tap-highlight-color: transparent;  
+}  
+
+body {  
+  margin: 0;  
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;  
+  background: var(--bg);  
+  color: var(--text);  
+  line-height: 1.5;  
+  padding-bottom: 84px;  
+}  
+
+/* Header */  
+header {  
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);  
+  color: #fff;  
+  padding: 16px 16px 14px;  
+  position: sticky;  
+  top: 0;  
+  z-index: 50;  
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.2);  
+}  
+
+.header-inner {  
+  max-width: 640px;  
+  margin: 0 auto;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+}  
+
+.brand {  
+  display: flex;  
+  align-items: center;  
+  gap: 10px;  
+}  
+
+.brand-icon {  
+  width: 38px;  
+  height: 38px;  
+  background: rgba(255, 255, 255, 0.2);  
+  border-radius: 12px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  font-size: 20px;  
+  font-weight: 800;  
+}  
+
+.brand h1 {  
+  margin: 0;  
+  font-size: 18px;  
+  font-weight: 700;  
+  letter-spacing: -0.2px;  
+}  
+
+.brand p {  
+  margin: 0;  
+  font-size: 12px;  
+  opacity: 0.88;  
+}  
+
+.free-badge {  
+  background: rgba(255, 255, 255, 0.22);  
+  padding: 4px 10px;  
+  border-radius: 999px;  
+  font-size: 11px;  
+  font-weight: 600;  
+}  
+
+/* Main Container */  
+main {  
+  max-width: 640px;  
+  margin: 0 auto;  
+  padding: 14px;  
+}  
+
+.tab-panel {  
+  display: none;  
+  animation: fadeIn 0.2s ease;  
+}  
+
+.tab-panel.active {  
+  display: block;  
+}  
+
+@keyframes fadeIn {  
+  from { opacity: 0; transform: translateY(4px); }  
+  to { opacity: 1; transform: translateY(0); }  
+}  
+
+/* Cards */  
+.card {  
+  background: var(--card);  
+  border-radius: var(--radius);  
+  padding: 16px;  
+  margin-bottom: 14px;  
+  border: 1px solid var(--border);  
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);  
+}  
+
+.card-title {  
+  font-size: 14px;  
+  font-weight: 700;  
+  color: var(--muted);  
+  text-transform: uppercase;  
+  letter-spacing: 0.4px;  
+  margin: 0 0 10px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+}  
+
+/* Topic Pills */  
+.pills-scroll {  
+  display: flex;  
+  gap: 8px;  
+  overflow-x: auto;  
+  padding-bottom: 6px;  
+  margin-bottom: 10px;  
+  scrollbar-width: none;  
+}  
+.pills-scroll::-webkit-scrollbar { display: none; }  
+
+.pill {  
+  flex: 0 0 auto;  
+  background: var(--primary-light);  
+  color: var(--primary-dark);  
+  border: 1px solid #c7d2fe;  
+  padding: 6px 12px;  
+  border-radius: 999px;  
+  font-size: 13px;  
+  font-weight: 600;  
+  cursor: pointer;  
+}  
+.pill:active { transform: scale(0.96); }  
+
+/* Inputs */  
+label {  
+  display: block;  
+  font-size: 13px;  
+  font-weight: 600;  
+  margin-bottom: 6px;  
+  color: #334155;  
+}  
+
+input[type="text"], select, textarea {  
+  width: 100%;  
+  padding: 13px 14px;  
+  font-size: 17px;  
+  border: 2px solid var(--border);  
+  border-radius: 12px;  
+  background: #f8fafc;  
+  color: var(--text);  
+  outline: none;  
+  transition: border-color 0.15s, background 0.15s;  
+  font-family: inherit;  
+}  
+
+input[type="text"]:focus, select:focus, textarea:focus {  
+  border-color: var(--primary);  
+  background: #fff;  
+}  
+
+/* Math Keypad */  
+.keypad {  
+  display: grid;  
+  grid-template-columns: repeat(7, 1fr);  
+  gap: 6px;  
+  margin-top: 10px;  
+}  
+
+.key-btn {  
+  background: #f1f5f9;  
+  border: 1px solid #cbd5e1;  
+  border-radius: 10px;  
+  padding: 10px 4px;  
+  font-size: 16px;  
+  font-weight: 700;  
+  color: #1e293b;  
+  cursor: pointer;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  user-select: none;  
+}  
+
+.key-btn:active {  
+  background: #e2e8f0;  
+  transform: scale(0.95);  
+}  
+
+.key-btn.op { background: var(--primary-light); color: var(--primary-dark); border-color: #c7d2fe; }  
+.key-btn.del { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }  
+
+/* Buttons */  
+.btn-row {  
+  display: flex;  
+  gap: 10px;  
+  margin-top: 12px;  
+}  
+
+.btn {  
+  flex: 1;  
+  padding: 13px 16px;  
+  border-radius: 12px;  
+  border: none;  
+  font-size: 15px;  
+  font-weight: 700;  
+  cursor: pointer;  
+  display: inline-flex;  
+  align-items: center;  
+  justify-content: center;  
+  gap: 6px;  
+  transition: opacity 0.15s, transform 0.1s;  
+}  
+
+.btn:active { transform: scale(0.98); }  
+.btn-primary { background: var(--primary); color: #fff; }  
+.btn-secondary { background: #f1f5f9; color: #334155; border: 1px solid var(--border); }  
+.btn-success { background: var(--success); color: #fff; }  
+
+/* AI Tutor Feedback Card */  
+.tutor-box {  
+  border-radius: var(--radius);  
+  padding: 16px;  
+  margin-bottom: 14px;  
+  border: 1px solid var(--border);  
+  background: #fff;  
+  display: none;  
+}  
+
+.tutor-box.show { display: block; animation: fadeIn 0.25s ease; }  
+.tutor-box.correct { border-color: #a7f3d0; background: var(--success-bg); }  
+.tutor-box.wrong { border-color: #fecaca; background: #fff; }  
+
+.tutor-header {  
+  display: flex;  
+  align-items: center;  
+  gap: 10px;  
+  margin-bottom: 10px;  
+}  
+
+.tutor-avatar {  
+  width: 34px;  
+  height: 34px;  
+  border-radius: 50%;  
+  background: var(--primary);  
+  color: #fff;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  font-size: 16px;  
+  font-weight: 700;  
+  flex-shrink: 0;  
+}  
+
+.tutor-box.correct .tutor-avatar { background: var(--success); }  
+.tutor-box.wrong .tutor-avatar { background: var(--danger); }  
+
+.status-title {  
+  font-size: 16px;  
+  font-weight: 800;  
+  margin: 0;  
+}  
+.tutor-box.correct .status-title { color: #065f46; }  
+.tutor-box.wrong .status-title { color: #991b1b; }  
+
+.hint-alert {  
+  background: var(--warning-bg);  
+  border-left: 4px solid var(--warning);  
+  padding: 10px 12px;  
+  border-radius: 8px;  
+  font-size: 14px;  
+  color: #92400e;  
+  margin: 10px 0;  
+}  
+
+.steps-list {  
+  margin: 12px 0 0;  
+  padding: 0;  
+  list-style: none;  
+}  
+
+.step-item {  
+  display: flex;  
+  gap: 10px;  
+  padding: 10px 12px;  
+  background: #f8fafc;  
+  border: 1px solid var(--border);  
+  border-radius: 12px;  
+  margin-bottom: 8px;  
+  font-size: 14px;  
+}  
+
+.step-num {  
+  width: 24px;  
+  height: 24px;  
+  border-radius: 50%;  
+  background: var(--primary-light);  
+  color: var(--primary-dark);  
+  font-weight: 700;  
+  font-size: 12px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  flex-shrink: 0;  
+  margin-top: 2px;  
+}  
+
+.step-content code, .math-code {  
+  background: #e2e8f0;  
+  padding: 2px 6px;  
+  border-radius: 6px;  
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;  
+  font-size: 14px;  
+  font-weight: 700;  
+  color: #0f172a;  
+}  
+
+.final-answer-box {  
+  margin-top: 12px;  
+  padding: 12px;  
+  background: var(--primary-light);  
+  border: 1px solid #c7d2fe;  
+  border-radius: 12px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  font-weight: 700;  
+  color: var(--primary-dark);  
+}  
+
+/* Generator & Quiz */  
+.form-grid {  
+  display: grid;  
+  grid-template-columns: 1fr 1fr;  
+  gap: 10px;  
+  margin-bottom: 12px;  
+}  
+
+.generated-preview {  
+  padding: 14px;  
+  background: #f8fafc;  
+  border: 2px dashed #cbd5e1;  
+  border-radius: 12px;  
+  text-align: center;  
+  font-size: 20px;  
+  font-weight: 800;  
+  margin-top: 12px;  
+  color: var(--primary-dark);  
+}  
+
+.quiz-banner {  
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);  
+  color: #fff;  
+  padding: 12px 14px;  
+  border-radius: 14px;  
+  margin-bottom: 12px;  
+  display: none;  
+}  
+.quiz-banner.show { display: flex; align-items: center; justify-content: space-between; }  
+
+/* QR Code */  
+.qr-wrapper {  
+  display: flex;  
+  flex-direction: column;  
+  align-items: center;  
+  padding: 16px;  
+  background: #fff;  
+  border: 1px solid var(--border);  
+  border-radius: 14px;  
+  margin-top: 12px;  
+}  
+
+#qrcode {  
+  padding: 12px;  
+  background: #fff;  
+  border-radius: 12px;  
+  border: 1px solid #e2e8f0;  
+  min-height: 200px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+}  
+
+.url-box {  
+  width: 100%;  
+  margin-top: 12px;  
+  padding: 10px;  
+  background: #f1f5f9;  
+  border-radius: 10px;  
+  font-size: 12px;  
+  word-break: break-all;  
+  color: #475569;  
+}  
+
+.info-note {  
+  font-size: 13px;  
+  color: #475569;  
+  background: #f1f5f9;  
+  padding: 12px;  
+  border-radius: 12px;  
+  margin-top: 10px;  
+}  
+
+/* Bottom Navigation */  
+nav.bottom-nav {  
+  position: fixed;  
+  bottom: 0;  
+  left: 0;  
+  right: 0;  
+  background: #fff;  
+  border-top: 1px solid var(--border);  
+  display: flex;  
+  justify-content: space-around;  
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom));  
+  z-index: 60;  
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);  
+}  
+
+.nav-btn {  
+  flex: 1;  
+  max-width: 160px;  
+  background: none;  
+  border: none;  
+  display: flex;  
+  flex-direction: column;  
+  align-items: center;  
+  gap: 3px;  
+  color: var(--muted);  
+  font-size: 11px;  
+  font-weight: 600;  
+  cursor: pointer;  
+  padding: 4px;  
+}  
+
+.nav-btn span.icon { font-size: 20px; }  
+.nav-btn.active { color: var(--primary); }  
+
+.badge-count {  
+  background: var(--primary);  
+  color: #fff;  
+  border-radius: 999px;  
+  padding: 2px 8px;  
+  font-size: 12px;  
+  font-weight: 700;  
+}
+
+  </style>  
+</head>  
+<body>  <header>  
+  <div class="header-inner">  
+    <div class="brand">  
+      <div class="brand-icon">∑</div>  
+      <div>  
+        <h1>МатБагш AI</h1>  
+        <p>Монгол хэлний математикийн туслах</p>  
+      </div>  
+    </div>  
+    <span class="free-badge">100% Үнэгүй</span>  
+  </div>  
+</header>  <main>  
+  <!-- Quiz Mode Banner (shown when opened from a shared quiz QR) -->  
+  <div id="quizBanner" class="quiz-banner">  
+    <div>  
+      <strong id="quizTitle">Хуваалцсан даалгавар</strong>  
+      <div id="quizProgress" style="font-size:12px;opacity:0.9;">Бодлого 1 / 5</div>  
+    </div>  
+    <button class="btn btn-secondary" style="flex:0 0 auto;padding:6px 12px;font-size:12px;" onclick="nextQuizProblem()">Дараах →</button>  
+  </div>    <!-- TAB 1: SOLVE & CHECK -->    <section id="tab-solve" class="tab-panel active">  
+    <div class="pills-scroll">  
+      <button class="pill" onclick="setSample('1/2 + 2/3')">Бутархай: 1/2 + 2/3</button>  
+      <button class="pill" onclick="setSample('1.25 * 4 + 2.5')">Аравтын: 1.25 * 4 + 2.5</button>  
+      <button class="pill" onclick="setSample('200-ийн 15%')">Хувь: 200-ийн 15%</button>  
+      <button class="pill" onclick="setSample('3(x - 2) = x + 8')">Тэгшитгэл: 3(x - 2) = x + 8</button>  
+      <button class="pill" onclick="setSample('2|x - 3| + 1 = 9')">Абсолют: 2|x - 3| + 1 = 9</button>  
+    </div>  <div class="card">  
+  <div class="card-title">  
+    <span>1. Бодлого эсвэл тоо оруулах</span>  
+    <button onclick="clearProblem()" style="background:none;border:none;color:var(--primary);font-size:12px;font-weight:700;cursor:pointer;">Цэвэрлэх</button>  
+  </div>  
+  <input type="text" id="problemInput" placeholder="Жишээ нь: 1/2 + 3/4 эсвэл 2x + 5 = 15" autocomplete="off" />  
+
+  <div class="keypad">  
+    <button class="key-btn op" onclick="insertKey('+')">+</button>  
+    <button class="key-btn op" onclick="insertKey('-')">-</button>  
+    <button class="key-btn op" onclick="insertKey('*')">×</button>  
+    <button class="key-btn op" onclick="insertKey('/')">/</button>  
+    <button class="key-btn op" onclick="insertKey('=')">=</button>  
+    <button class="key-btn op" onclick="insertAbs()">| |</button>  
+    <button class="key-btn del" onclick="backspaceKey()">⌫</button>  
+
+    <button class="key-btn" onclick="insertKey('x')">x</button>  
+    <button class="key-btn" onclick="insertKey('%')">%</button>  
+    <button class="key-btn" onclick="insertKey('(')">(</button>  
+    <button class="key-btn" onclick="insertKey(')')">)</button>  
+    <button class="key-btn" onclick="insertKey('.')">.</button>  
+    <button class="key-btn" onclick="insertKey('-ийн ')">-ийн</button>  
+    <button class="key-btn" onclick="insertKey(' ')">␣</button>  
+  </div>  
+</div>  
+
+<div class="card">  
+  <div class="card-title"><span>2. Өөрийн хариуг оруулж шалгах</span></div>  
+  <label for="userAnswerInput">Таны бодсон хариу (2 шийдтэй бол таслалаар тусгаарлана уу: 7, -1):</label>  
+  <input type="text" id="userAnswerInput" placeholder="Жишээ нь: 5/6 эсвэл 7" autocomplete="off" />  
+  <div class="btn-row">  
+    <button class="btn btn-primary" onclick="checkUserAnswer()">✓ Хариуг шалгах</button>  
+    <button class="btn btn-secondary" style="flex:0.6;" onclick="showDirectSolution()">Бодолт харах</button>  
+  </div>  
+</div>  
+
+<!-- Tutor Feedback Output -->  
+<div id="tutorBox" class="tutor-box">  
+  <div class="tutor-header">  
+    <div class="tutor-avatar" id="tutorAvatar">AI</div>  
+    <div>  
+      <h3 class="status-title" id="tutorStatusTitle">Тайлбар</h3>  
+      <div style="font-size:12px;color:var(--muted);" id="tutorSubtitle">МатБагш AI баталгаажуулалт</div>  
+    </div>  
+  </div>  
+  <div id="tutorMessage" style="font-size:14px;"></div>  
+  <div id="tutorHint" class="hint-alert" style="display:none;"></div>  
+  <ul id="tutorSteps" class="steps-list"></ul>  
+  <div id="tutorFinalAnswer" class="final-answer-box" style="display:none;">  
+    <span>Зөв хариу:</span>  
+    <span id="finalAnsText" style="font-size:18px;"></span>  
+  </div>  
+  <div class="btn-row" style="margin-top:12px;">  
+    <button class="btn btn-secondary" onclick="shareCurrentProblemQR()">📱 Энэ бодлогыг QR-ээр хуваалцах</button>  
+  </div>  
+</div>
+
+  </section>    <!-- TAB 2: PROBLEM GENERATOR -->    <section id="tab-generate" class="tab-panel">  
+    <div class="card">  
+      <div class="card-title"><span>Санамсаргүй бодлого зохиох</span></div>  
+      <div class="form-grid">  
+        <div>  
+          <label for="genTopic">Сэдэв:</label>  
+          <select id="genTopic">  
+            <option value="mixed">Холимог (Бүх сэдэв)</option>  
+            <option value="fraction">Бутархай</option>  
+            <option value="decimal">Аравтын бутархай</option>  
+            <option value="percent">Хувь</option>  
+            <option value="equation">Тэгшитгэл</option>  
+            <option value="abs">Абсолют утга</option>  
+          </select>  
+        </div>  
+        <div>  
+          <label for="genDiff">Түвшин:</label>  
+          <select id="genDiff">  
+            <option value="easy">Хөнгөн</option>  
+            <option value="medium" selected>Дунд</option>  
+            <option value="hard">Хүнд</option>  
+          </select>  
+        </div>  
+      </div>  <button class="btn btn-primary" style="width:100%;" onclick="generateSingleProblem()">🎲 Шинэ бодлого зохиох</button>  
+
+  <div id="genPreviewBox" style="display:none;">  
+    <div class="generated-preview" id="genPreviewText"></div>  
+    <div class="btn-row">  
+      <button class="btn btn-success" onclick="loadGeneratedToSolver()">Бодож үзэх →</button>  
+      <button class="btn btn-secondary" onclick="shareGeneratedQR()">QR үүсгэх</button>  
+    </div>  
+  </div>  
+</div>  
+
+<div class="card">  
+  <div class="card-title"><span>Даалгаврын багц (Ангиараа бодох)</span></div>  
+  <p style="font-size:13px;color:var(--muted);margin-top:0;">  
+    5 бодлоготой даалгавар зохиож эсвэл өөрөө бичээд QR кодоор ангийнхандаа түгээгээрэй.  
+  </p>  
+  <button class="btn btn-secondary" style="width:100%;margin-bottom:10px;" onclick="generateQuizSet()">✨ 5 бодлого автоматаар зохиох</button>  
+  <label for="customQuizInput">Бодлогууд (мөр бүрт нэг бодлого):</label>  
+  <textarea id="customQuizInput" rows="5" placeholder="1/2 + 1/4&#10;200-ийн 25%&#10;2x + 4 = 12&#10;|-7| + 3&#10;1.5 * 4"></textarea>  
+  <div class="btn-row">  
+    <button class="btn btn-primary" onclick="startQuizFromInput()">Туршиж бодох</button>  
+    <button class="btn btn-secondary" onclick="shareQuizQR()">QR кодоор түгээх</button>  
+  </div>  
+</div>
+
+  </section>    <!-- TAB 3: QR CODE SHARING -->    <section id="tab-qr" class="tab-panel">  
+    <div class="card">  
+      <div class="card-title"><span>QR кодоор сурагчдад хуваалцах</span></div>  
+      <label for="qrModeSelect">Юуг хуваалцах вэ?</label>  
+      <select id="qrModeSelect" onchange="renderQR()">  
+        <option value="app">Аппыг бүхэлд нь хуваалцах</option>  
+        <option value="problem">Одоогийн оруулсан бодлогыг хуваалцах</option>  
+        <option value="quiz">Зохиосон даалгаврын багцыг хуваалцах</option>  
+      </select>  <div class="qr-wrapper">  
+    <div id="qrcode">QR код үүсгэж байна...</div>  
+    <div class="url-box" id="qrUrlText"></div>  
+    <div class="btn-row" style="width:100%;">  
+      <button class="btn btn-primary" onclick="copyShareUrl()">📋 Холбоос хуулах</button>  
+      <button class="btn btn-secondary" onclick="renderQR()">↻ Шинэчлэх</button>  
+    </div>  
+  </div>  
+
+  <div id="fileWarning" class="hint-alert" style="display:none;margin-top:12px;">  
+    <strong>Анхаар:</strong> Та энэ файлыг утас эсвэл компьютер дээрээсээ <code>file://</code> байдлаар нээсэн байна. Бусад сурагчид QR код уншуулж орохын тулд <code>index.html</code> файлыг <strong>GitHub Pages</strong> эсвэл <strong>Netlify Drop</strong> дээр үнэгүй байршуулаарай.  
+  </div>  
+
+  <div class="info-note">  
+    <strong>Үнэгүй байршуулах заавар:</strong><br/>  
+    1. <b>app.netlify.com/drop</b> руу орж <code>index.html</code> файлаа чирж тавихад 10 секундэд үнэгүй <code>https://...</code> холбоос үүснэ.<br/>  
+    2. Эсвэл <b>GitHub Pages</b> дээр үнэгүй байршуулаад тэр холбоосоор орж QR кодоо бусад сурагчдад уншуулаарай.  
+  </div>  
+</div>
+
+  </section>  
+</main>  <nav class="bottom-nav">  
+  <button class="nav-btn active" onclick="switchTab('solve', this)">  
+    <span class="icon">🧮</span>  
+    <span>Бодох & Шалгах</span>  
+  </button>  
+  <button class="nav-btn" onclick="switchTab('generate', this)">  
+    <span class="icon">🎲</span>  
+    <span>Бодлого зохиох</span>  
+  </button>  
+  <button class="nav-btn" onclick="switchTab('qr', this)">  
+    <span class="icon">📱</span>  
+    <span>QR Хуваалцах</span>  
+  </button>  
+</nav>  <script>  
+/* =========================================================  
+   1. EXACT RATIONAL FRACTION ENGINE  
+   ========================================================= */  
+function gcd(a, b) {  
+  a = Math.abs(a);  
+  b = Math.abs(b);  
+  while (b !== 0) {  
+    const t = b;  
+    b = a % b;  
+    a = t;  
+  }  
+  return a || 1;  
+}  
+  
+class Frac {  
+  constructor(n, d = 1) {  
+    if (d === 0) throw new Error("Тэгээр хуваах боломжгүй!");  
+    if (d < 0) { n = -n; d = -d; }  
+    if (!Number.isInteger(n) || !Number.isInteger(d)) {  
+      const f = Frac.fromNumber(n / d);  
+      this.n = f.n;  
+      this.d = f.d;  
+      return;  
+    }  
+    const g = gcd(n, d);  
+    this.n = n / g;  
+    this.d = d / g;  
+  }  
+  static fromNumber(num) {  
+    if (Math.abs(num) < 1e-12) return new Frac(0, 1);  
+    if (Number.isInteger(num)) return new Frac(num, 1);  
+    const s = num.toFixed(8).replace(/\.?0+$/, '');  
+    if (!s.includes('.')) return new Frac(parseInt(s, 10), 1);  
+    const parts = s.split('.');  
+    const d = Math.pow(10, parts[1].length);  
+    const n = Math.round(num * d);  
+    return new Frac(n, d);  
+  }  
+  static fromString(str) {  
+    str = str.trim();  
+    if (str.includes('.')) {  
+      const neg = str.startsWith('-');  
+      const clean = str.replace(/^[+-]/, '');  
+      const parts = clean.split('.');  
+      const decLen = (parts[1] || '').length;  
+      const d = Math.pow(10, decLen);  
+      const n = parseInt(parts[0] || '0', 10) * d + parseInt(parts[1] || '0', 10);  
+      return new Frac(neg ? -n : n, d);  
+    }  
+    return new Frac(parseInt(str, 10), 1);  
+  }  
+  add(o) { return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }  
+  sub(o) { return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }  
+  mul(o) { return new Frac(this.n * o.n, this.d * o.d); }  
+  div(o) {  
+    if (o.n === 0) throw new Error("Тэгээр хуваах боломжгүй!");  
+    return new Frac(this.n * o.d, this.d * o.n);  
+  }  
+  neg() { return new Frac(-this.n, this.d); }  
+  abs() { return new Frac(Math.abs(this.n), this.d); }  
+  eq(o) { return this.n === o.n && this.d === o.d; }  
+  toFloat() { return this.n / this.d; }  
+  isInt() { return this.d === 1; }  
+  isTerminatingDecimal() {  
+    let dd = this.d;  
+    while (dd % 2 === 0) dd /= 2;  
+    while (dd % 5 === 0) dd /= 5;  
+    return dd === 1;  
+  }  
+  toStr(preferDecimal = false) {  
+    if (this.d === 1) return String(this.n);  
+    if (preferDecimal && this.isTerminatingDecimal()) {  
+      return String(Number((this.n / this.d).toFixed(8)));  
+    }  
+    return `${this.n}/${this.d}`;  
+  }  
+  toDecStr() {  
+    if (this.d === 1) return String(this.n);  
+    return String(Number((this.n / this.d).toFixed(4)));  
+  }  
+}  
+  
+/* =========================================================  
+   2. INPUT NORMALIZATION & TOKENIZER  
+   ========================================================= */  
+function normalizeMathInput(raw) {  
+  let s = raw.trim();  
+  // Replace Cyrillic х/Х with Latin x  
+  s = s.replace(/[хХ]/g, 'x');  
+  // Replace unicode operators  
+  s = s.replace(/[÷:]/g, '/');  
+  s = s.replace(/[×·]/g, '*');  
+  s = s.replace(/[−–—]/g, '-');  
+  // Replace decimal comma between digits (e.g. 1,5 -> 1.5)  
+  s = s.replace(/(\d),(\d)/g, '$1.$2');  
+  return s;  
+}  
+  
+function tokenizeMath(expr) {  
+  const tokens = [];  
+  let i = 0;  
+  let lastKind = null; // null | 'op' | 'open' | 'val' | 'close'  
+  
+  while (i < expr.length) {  
+    const ch = expr[i];  
+    if (/\s/.test(ch)) { i++; continue; }  
+  
+    // Number (including optional %)  
+    if (/\d/.test(ch) || (ch === '.' && /\d/.test(expr[i + 1] || ''))) {  
+      let numStr = '';  
+      while (i < expr.length && (/\d/.test(expr[i]) || expr[i] === '.')) {  
+        numStr += expr[i++];  
+      }  
+      let isPercent = false;  
+      if (expr[i] === '%') {  
+        isPercent = true;  
+        i++;  
+      }  
+      // Implicit multiply if preceded by ), |close, or x  
+      if (lastKind === 'close' || lastKind === 'var') {  
+        tokens.push({ type: 'op', val: '*' });  
+      }  
+      tokens.push({  
+        type: 'num',  
+        val: numStr,  
+        isDecimal: numStr.includes('.'),  
+        isPercent  
+      });  
+      lastKind = 'val';  
+      continue;  
+    }  
+  
+    // Variable x  
+    if (/[a-zA-Z]/.test(ch)) {  
+      if (lastKind === 'val' || lastKind === 'close' || lastKind === 'var') {  
+        tokens.push({ type: 'op', val: '*' });  
+      }  
+      tokens.push({ type: 'var', val: 'x' });  
+      i++;  
+      lastKind = 'var';  
+      continue;  
+    }  
+  
+    // Parentheses  
+    if (ch === '(') {  
+      if (lastKind === 'val' || lastKind === 'close' || lastKind === 'var') {  
+        tokens.push({ type: 'op', val: '*' });  
+      }  
+      tokens.push({ type: 'lparen', val: '(' });  
+      i++;  
+      lastKind = 'open';  
+      continue;  
+    }  
+    if (ch === ')') {  
+      tokens.push({ type: 'rparen', val: ')' });  
+      i++;  
+      lastKind = 'close';  
+      continue;  
+    }  
+  
+    // Absolute value bars |  
+    if (ch === '|') {  
+      if (lastKind === null || lastKind === 'op' || lastKind === 'open') {  
+        tokens.push({ type: 'labs', val: '|' });  
+        lastKind = 'open';  
+      } else {  
+        tokens.push({ type: 'rabs', val: '|' });  
+        lastKind = 'close';  
+      }  
+      i++;  
+      continue;  
+    }  
+  
+    // Operators  
+    if ('+-*/'.includes(ch)) {  
+      tokens.push({ type: 'op', val: ch });  
+      i++;  
+      lastKind = 'op';  
+      continue;  
+    }  
+  
+    throw new Error(`Тодорхойгүй тэмдэгт: "${ch}"`);  
+  }  
+  return tokens;  
+}  
+  
+/* =========================================================  
+   3. AST PARSER (NUMERICAL + SYMBOLIC LINEAR)  
+   ========================================================= */  
+function parseAST(tokens) {  
+  let pos = 0;  
+  function peek() { return tokens[pos]; }  
+  function consume() { return tokens[pos++]; }  
+  
+  function parseExpr() {  
+    let node = parseTerm();  
+    while (peek() && peek().type === 'op' && (peek().val === '+' || peek().val === '-')) {  
+      const op = consume().val;  
+      const right = parseTerm();  
+      node = { type: 'bin', op, left: node, right };  
+    }  
+    return node;  
+  }  
+  
+  function parseTerm() {  
+    let node = parseUnary();  
+    while (peek() && peek().type === 'op' && (peek().val === '*' || peek().val === '/')) {  
+      const op = consume().val;  
+      const right = parseUnary();  
+      node = { type: 'bin', op, left: node, right };  
+    }  
+    return node;  
+  }  
+  
+  function parseUnary() {  
+    if (peek() && peek().type === 'op' && (peek().val === '-' || peek().val === '+')) {  
+      const op = consume().val;  
+      const child = parseUnary();  
+      return op === '-' ? { type: 'neg', child } : child;  
+    }  
+    return parsePrimary();  
+  }  
+  
+  function parsePrimary() {  
+    const t = peek();  
+    if (!t) throw new Error("Илэрхийлэл дутуу байна.");  
+  
+    if (t.type === 'num') {  
+      consume();  
+      let frac = Frac.fromString(t.val);  
+      if (t.isPercent) {  
+        frac = frac.div(new Frac(100, 1));  
+      }  
+      return {  
+        type: 'num',  
+        val: frac,  
+        isDecimal: t.isDecimal || t.isPercent,  
+        isPercent: t.isPercent,  
+        raw: t.isPercent ? `${t.val}%` : t.val  
+      };  
+    }  
+  
+    if (t.type === 'var') {  
+      consume();  
+      return { type: 'var', name: 'x' };  
+    }  
+  
+    if (t.type === 'lparen') {  
+      consume();  
+      const child = parseExpr();  
+      if (!peek() || peek().type !== 'rparen') {  
+        throw new Error("Хаалт ')' хаагдаагүй байна.");  
+      }  
+      consume();  
+      return { type: 'paren', child };  
+    }  
+  
+    if (t.type === 'labs') {  
+      consume();  
+      const child = parseExpr();  
+      if (!peek() || peek().type !== 'rabs') {  
+        throw new Error("Абсолют утга '|' хаагдаагүй байна.");  
+      }  
+      consume();  
+      return { type: 'abs', child };  
+    }  
+  
+    throw new Error(`Буруу бичиглэл: "${t.val}"`);  
+  }  
+  
+  const ast = parseExpr();  
+  if (pos < tokens.length) {  
+    throw new Error(`Илүү тэмдэгт байна: "${tokens[pos].val}"`);  
+  }  
+  return ast;  
+}  
+  
+/* =========================================================  
+   4. NUMERICAL STEP-BY-STEP EVALUATOR  
+   ========================================================= */  
+function isRawFractionNode(node) {  
+  return node.type === 'bin' && node.op === '/' &&  
+         node.left.type === 'num' && !node.left.isDecimal && node.left.val.isInt() &&  
+         node.right.type === 'num' && !node.right.isDecimal && node.right.val.isInt();  
+}  
+  
+function evalNumAST(node, steps) {  
+  if (node.type === 'num') {  
+    if (node.isPercent) {  
+      steps.push(`Хувийг тоо руу шилжүүлбэл: <code>${node.raw} = ${node.val.toStr(true)}</code>.`);  
+    }  
+    return { val: node.val, isDec: node.isDecimal };  
+  }  
+  
+  if (node.type === 'var') {  
+    throw new Error("Хувьсагч 'x' орсон бол тэгшитгэл хэлбэрээр (= тэмдэгтэй) оруулна уу.");  
+  }  
+  
+  if (node.type === 'paren') {  
+    const res = evalNumAST(node.child, steps);  
+    return res;  
+  }  
+  
+  if (node.type === 'neg') {  
+    const c = evalNumAST(node.child, steps);  
+    return { val: c.val.neg(), isDec: c.isDec };  
+  }  
+  
+  if (node.type === 'abs') {  
+    const c = evalNumAST(node.child, steps);  
+    const ans = c.val.abs();  
+    const explain = c.val.n < 0  
+      ? "сөрөг тооны абсолют утга нь эсрэг эерэг тоо байна"  
+      : "эерэг тоо ба тэгийн абсолют утга өөрөө байна";  
+    steps.push(`Абсолют утгыг бодъё: <code>|${c.val.toStr(c.isDec)}| = ${ans.toStr(c.isDec)}</code> (${explain}).`);  
+    return { val: ans, isDec: c.isDec };  
+  }  
+  
+  if (node.type === 'bin') {  
+    // Handle simple fraction literal like 6/8 or 1/2 cleanly  
+    if (isRawFractionNode(node)) {  
+      const n = node.left.val.n;  
+      const d = node.right.val.n;  
+      if (d === 0) throw new Error("Тэгээр хуваах боломжгүй!");  
+      const f = new Frac(n, d);  
+      if (n % d === 0) {  
+        steps.push(`Хуваах үйлдэл: <code>${n} ÷ ${d} = ${f.toStr(false)}</code>.`);  
+      } else if (gcd(n, d) > 1) {  
+        steps.push(`Бутархайг хураавал: <code>${n}/${d} = ${f.toStr(false)}</code>.`);  
+      }  
+      return { val: f, isDec: false };  
+    }  
+  
+    const L = evalNumAST(node.left, steps);  
+    const R = evalNumAST(node.right, steps);  
+    const useDec = L.isDec || R.isDec;  
+    let ans;  
+  
+    if (node.op === '+') {  
+      ans = L.val.add(R.val);  
+      if (!useDec && (L.val.d > 1 || R.val.d > 1)) {  
+        if (L.val.d === R.val.d) {  
+          steps.push(`Ижил хуваарьтай бутархайг нэмбэл: <code>${L.val.toStr()} + ${R.val.toStr()} = (${L.val.n} + ${R.val.n})/${L.val.d} = ${ans.toStr()}</code>.`);  
+        } else {  
+          const lcm = (L.val.d * R.val.d) / gcd(L.val.d, R.val.d);  
+          const m1 = L.val.n * (lcm / L.val.d);  
+          const m2 = R.val.n * (lcm / R.val.d);  
+          const sumN = m1 + m2;  
+          const unsimp = `${sumN}/${lcm}`;  
+          const finalS = ans.toStr();  
+          steps.push(`Хуваариудыг ижил болгоё (${L.val.d} ба ${R.val.d}-ийн ХБЕХ нь ${lcm}): <code>${L.val.toStr()} + ${R.val.toStr()} = ${m1}/${lcm} + ${m2}/${lcm} = ${unsimp}${unsimp !== finalS ? ' = ' + finalS : ''}</code>.`);  
+        }  
+      } else {  
+        steps.push(`Нэмэх үйлдэл: <code>${L.val.toStr(useDec)} + ${R.val.toStr(useDec)} = ${ans.toStr(useDec)}</code>.`);  
+      }  
+      return { val: ans, isDec: useDec };  
+    }  
+  
+    if (node.op === '-') {  
+      ans = L.val.sub(R.val);  
+      if (!useDec && (L.val.d > 1 || R.val.d > 1)) {  
+        if (L.val.d === R.val.d) {  
+          steps.push(`Ижил хуваарьтай бутархайг хасвал: <code>${L.val.toStr()} - ${R.val.toStr()} = (${L.val.n} - ${R.val.n})/${L.val.d} = ${ans.toStr()}</code>.`);  
+        } else {  
+          const lcm = (L.val.d * R.val.d) / gcd(L.val.d, R.val.d);  
+          const m1 = L.val.n * (lcm / L.val.d);  
+          const m2 = R.val.n * (lcm / R.val.d);  
+          const diffN = m1 - m2;  
+          const unsimp = `${diffN}/${lcm}`;  
+          const finalS = ans.toStr();  
+          steps.push(`Хуваариудыг ижил болгон хасвал (ХБЕХ = ${lcm}): <code>${L.val.toStr()} - ${R.val.toStr()} = ${m1}/${lcm} - ${m2}/${lcm} = ${unsimp}${unsimp !== finalS ? ' = ' + finalS : ''}</code>.`);  
+        }  
+      } else {  
+        steps.push(`Хасах үйлдэл: <code>${L.val.toStr(useDec)} - ${R.val.toStr(useDec)} = ${ans.toStr(useDec)}</code>.`);  
+      }  
+      return { val: ans, isDec: useDec };  
+    }  
+  
+    if (node.op === '*') {  
+      ans = L.val.mul(R.val);  
+      if (!useDec && (L.val.d > 1 || R.val.d > 1)) {  
+        steps.push(`Бутархайг үржүүлэхдээ хүртвэрийг хүртвэрээр, хуваарийг хуваариар үржүүлнэ: <code>(${L.val.toStr()}) × (${R.val.toStr()}) = ${ans.toStr()}</code>.`);  
+      } else {  
+        steps.push(`Үржих үйлдэл: <code>${L.val.toStr(useDec)} × ${R.val.toStr(useDec)} = ${ans.toStr(useDec)}</code>.`);  
+      }  
+      return { val: ans, isDec: useDec };  
+    }  
+  
+    if (node.op === '/') {  
+      ans = L.val.div(R.val);  
+      if (!useDec && (L.val.d > 1 || R.val.d > 1)) {  
+        const inv = new Frac(R.val.d, R.val.n);  
+        steps.push(`Бутархайг хуваахдаа хуваагчийг урвуу болгон үржүүлнэ: <code>(${L.val.toStr()}) ÷ (${R.val.toStr()}) = (${L.val.toStr()}) × (${inv.toStr()}) = ${ans.toStr()}</code>.`);  
+      } else {  
+        steps.push(`Хуваах үйлдэл: <code>${L.val.toStr(useDec)} ÷ ${R.val.toStr(useDec)} = ${ans.toStr(useDec)}</code>.`);  
+      }  
+      return { val: ans, isDec: useDec };  
+    }  
+  }  
+}  
+  
+/* =========================================================  
+   5. LINEAR & ABSOLUTE VALUE EQUATION SOLVER  
+   ========================================================= */  
+function evalLinearAST(node) {  
+  if (node.type === 'num') return { a: new Frac(0, 1), b: node.val };  
+  if (node.type === 'var') return { a: new Frac(1, 1), b: new Frac(0, 1) };  
+  if (node.type === 'paren') return evalLinearAST(node.child);  
+  if (node.type === 'neg') {  
+    const c = evalLinearAST(node.child);  
+    return { a: c.a.neg(), b: c.b.neg() };  
+  }  
+  if (node.type === 'abs') {  
+    const c = evalLinearAST(node.child);  
+    if (c.a.n === 0) return { a: new Frac(0, 1), b: c.b.abs() };  
+    throw new Error("Хувьсагчтай абсолют утгыг тусад нь бодно.");  
+  }  
+  if (node.type === 'bin') {  
+    const L = evalLinearAST(node.left);  
+    const R = evalLinearAST(node.right);  
+    if (node.op === '+') return { a: L.a.add(R.a), b: L.b.add(R.b) };  
+    if (node.op === '-') return { a: L.a.sub(R.a), b: L.b.sub(R.b) };  
+    if (node.op === '*') {  
+      if (L.a.n !== 0 && R.a.n !== 0) throw new Error("Одоогоор 1-р зэргийн тэгшитгэл (x² биш) дэмжинэ.");  
+      if (L.a.n === 0) return { a: R.a.mul(L.b), b: R.b.mul(L.b) };  
+      return { a: L.a.mul(R.b), b: L.b.mul(R.b) };  
+    }  
+    if (node.op === '/') {  
+      if (R.a.n !== 0) throw new Error("Хуваарьт 'x' байгаа тэгшитгэл одоогоор дэмжигдэхгүй.");  
+      return { a: L.a.div(R.b), b: L.b.div(R.b) };  
+    }  
+  }  
+}  
+  
+function formatLinear(a, b) {  
+  const parts = [];  
+  if (a.n !== 0) {  
+    if (a.n === 1 && a.d === 1) parts.push('x');  
+    else if (a.n === -1 && a.d === 1) parts.push('-x');  
+    else parts.push(`${a.toStr()}x`);  
+  }  
+  if (b.n !== 0 || parts.length === 0) {  
+    if (parts.length === 0) parts.push(b.toStr());  
+    else if (b.n > 0) parts.push(`+ ${b.toStr()}`);  
+    else parts.push(`- ${b.neg().toStr()}`);  
+  }  
+  return parts.join(' ');  
+}  
+  
+function countAbsWithVar(node) {  
+  if (!node) return 0;  
+  if (node.type === 'abs') {  
+    const hasVar = JSON.stringify(node.child).includes('"var"');  
+    return (hasVar ? 1 : 0) + countAbsWithVar(node.child);  
+  }  
+  return countAbsWithVar(node.left) + countAbsWithVar(node.right) + countAbsWithVar(node.child);  
+}  
+  
+// Replace the first var-containing abs node with a placeholder var 'Z' to isolate k * |U| + c  
+function extractAbsLinear(node) {  
+  let innerAbs = null;  
+  function cloneReplace(n) {  
+    if (!n) return null;  
+    if (n.type === 'abs' && JSON.stringify(n.child).includes('"var"')) {  
+      if (innerAbs) throw new Error("Нэг талд олон абсолют утга байна.");  
+      innerAbs = n.child;  
+      return { type: 'var', name: 'x' }; // treat |U| as x temporarily  
+    }  
+    return {  
+      ...n,  
+      left: cloneReplace(n.left),  
+      right: cloneReplace(n.right),  
+      child: cloneReplace(n.child)  
+    };  
+  }  
+  const replaced = cloneReplace(node);  
+  const kc = evalLinearAST(replaced); // k * |U| + c  
+  return { k: kc.a, c: kc.b, inner: innerAbs };  
+}  
+  
+function solveLinearPair(L, R, steps, rawL, rawR) {  
+  const lhsSimp = formatLinear(L.a, L.b);  
+  const rhsSimp = formatLinear(R.a, R.b);  
+  if (lhsSimp !== rawL.replace(/\s+/g, '') || rhsSimp !== rawR.replace(/\s+/g, '')) {  
+    steps.push(`Тэгшитгэлийн хоёр талыг хялбарчилж хаалтыг задалбал: <code>${lhsSimp} = ${rhsSimp}</code>.`);  
+  }  
+  
+  const netA = L.a.sub(R.a);  
+  const netB = R.b.sub(L.b);  
+  
+  if (R.a.n !== 0 || L.b.n !== 0) {  
+    steps.push(`<code>x</code>-тэй гишүүдийг зүүн талд, тоон гишүүдийг баруун талд тэмдгийг нь эсрэгээр сольж шилжүүлбэл: <code>${formatLinear(netA, new Frac(0))} = ${netB.toStr()}</code>.`);  
+  }  
+  
+  if (netA.n === 0) {  
+    if (netB.n === 0) {  
+      steps.push(`<code>0 = 0</code> тул x нь дурын бодит тоо байна.`);  
+      return { type: 'infinite', roots: [] };  
+    }  
+    steps.push(`<code>0 = ${netB.toStr()}</code> гэсэн худал тэнцэл гарсан тул шийдгүй.`);  
+    return { type: 'none', roots: [] };  
+  }  
+  
+  const sol = netB.div(netA);  
+  if (!(netA.n === 1 && netA.d === 1)) {  
+    steps.push(`Хоёр талыг <code>${netA.toStr()}</code>-д хуваавал: <code>x = ${netB.toStr()} ÷ (${netA.toStr()}) = ${sol.toStr()}</code>.`);  
+  } else {  
+    steps.push(`Иймд <code>x = ${sol.toStr()}</code>.`);  
+  }  
+  
+  // Verification proof  
+  const checkL = L.a.mul(sol).add(L.b);  
+  const checkR = R.a.mul(sol).add(R.b);  
+  steps.push(`Шалгалт (x = ${sol.toStr()} гэж орлуулбал): Зүүн тал = <code>${checkL.toStr()}</code>, Баруун тал = <code>${checkR.toStr()}</code> (Тэнцүү тул зөв!).`);  
+  return { type: 'roots', roots: [sol] };  
+}  
+  
+function solveEquation(lhsRaw, rhsRaw) {  
+  const steps = [];  
+  const lhsAST = parseAST(tokenizeMath(lhsRaw));  
+  const rhsAST = parseAST(tokenizeMath(rhsRaw));  
+  
+  let absL = countAbsWithVar(lhsAST);  
+  let absR = countAbsWithVar(rhsAST);  
+  
+  if (absL === 0 && absR === 0) {  
+    const L = evalLinearAST(lhsAST);  
+    const R = evalLinearAST(rhsAST);  
+    const res = solveLinearPair(L, R, steps, lhsRaw, rhsRaw);  
+    return { category: 'equation', ...res, steps };  
+  }  
+  
+  // Case: |U| = |V|  
+  if (absL === 1 && absR === 1 && lhsAST.type === 'abs' && rhsAST.type === 'abs') {  
+    const U = evalLinearAST(lhsAST.child);  
+    const V = evalLinearAST(rhsAST.child);  
+    steps.push(`Хоёр талд абсолют утга байгаа тул 2 тохиолдол авч үзнэ:`);  
+    steps.push(`<b>1-р тохиолдол:</b> <code>${formatLinear(U.a, U.b)} = ${formatLinear(V.a, V.b)}</code>`);  
+    const r1 = solveLinearPair(U, V, steps, '', '');  
+    steps.push(`<b>2-р тохиолдол:</b> <code>${formatLinear(U.a, U.b)} = -(${formatLinear(V.a, V.b)})</code>`);  
+    const r2 = solveLinearPair(U, { a: V.a.neg(), b: V.b.neg() }, steps, '', '');  
+    const allRoots = [...r1.roots, ...r2.roots];  
+    return { category: 'abs_equation', type: 'roots', roots: dedupeFracs(allRoots), steps };  
+  }  
+  
+  // Swap if abs is on RHS only  
+  let targetL = lhsAST, targetR = rhsAST;  
+  if (absL === 0 && absR === 1) {  
+    targetL = rhsAST; targetR = lhsAST;  
+    steps.push(`Абсолют утгатай талыг зүүн гар талд бичье.`);  
+  }  
+  
+  const hasVarInOtherSide = JSON.stringify(targetR).includes('"var"');  
+  if (countAbsWithVar(targetL) === 1 && !hasVarInOtherSide) {  
+    const { k, c, inner } = extractAbsLinear(targetL);  
+    const Rval = evalLinearAST(targetR).b;  
+    const U = evalLinearAST(inner);  
+    const rhsAfterC = Rval.sub(c);  
+  
+    if (c.n !== 0) {  
+      steps.push(`Модулийг ялгахын тулд <code>${c.toStr()}</code>-г баруун талд шилжүүлбэл: <code>${k.n === 1 && k.d === 1 ? '' : k.toStr()}|${formatLinear(U.a, U.b)}| = ${rhsAfterC.toStr()}</code>.`);  
+    }  
+    const isolatedR = rhsAfterC.div(k);  
+    if (!(k.n === 1 && k.d === 1)) {  
+      steps.push(`Хоёр талыг <code>${k.toStr()}</code>-д хуваавал: <code>|${formatLinear(U.a, U.b)}| = ${isolatedR.toStr()}</code>.`);  
+    }  
+  
+    if (isolatedR.n < 0) {  
+      steps.push(`Абсолют утга хэзээ ч сөрөг тоо (<code>${isolatedR.toStr()}</code>) байх боломжгүй тул энэ тэгшитгэл <b>шийдгүй</b>!`);  
+      return { category: 'abs_equation', type: 'none', roots: [], steps };  
+    }  
+    if (isolatedR.n === 0) {  
+      steps.push(`Абсолют утга 0-тэй тэнцүү тул ганц тохиолдол бодно: <code>${formatLinear(U.a, U.b)} = 0</code>.`);  
+      const r0 = solveLinearPair(U, { a: new Frac(0), b: new Frac(0) }, steps, '', '');  
+      return { category: 'abs_equation', type: 'roots', roots: r0.roots, steps };  
+    }  
+  
+    steps.push(`Абсолют утгын тодорхойлолтоор 2 тохиолдлыг тус тус бодно:`);  
+    steps.push(`<b>1-р тохиолдол:</b> <code>${formatLinear(U.a, U.b)} = ${isolatedR.toStr()}</code>`);  
+    const r1 = solveLinearPair(U, { a: new Frac(0), b: isolatedR }, steps, '', '');  
+    steps.push(`<b>2-р тохиолдол:</b> <code>${formatLinear(U.a, U.b)} = -${isolatedR.toStr()}</code>`);  
+    const r2 = solveLinearPair(U, { a: new Frac(0), b: isolatedR.neg() }, steps, '', '');  
+    return { category: 'abs_equation', type: 'roots', roots: dedupeFracs([...r1.roots, ...r2.roots]), steps };  
+  }  
+  
+  throw new Error("Энэ хэлбэрийн абсолют утгатай тэгшитгэлийг одоогоор дэмжээгүй байна. Жишээ нь: 2|x - 3| + 1 = 9");  
+}  
+  
+function dedupeFracs(arr) {  
+  const out = [];  
+  for (const f of arr) {  
+    if (!out.some(x => x.eq(f))) out.push(f);  
+  }  
+  return out;  
+}  
+  
+/* =========================================================  
+   6. MAIN PROBLEM SOLVER DISPATCHER (PERCENT, EQ, NUM)  
+   ========================================================= */  
+function solveProblem(rawInput) {  
+  const cleaned = normalizeMathInput(rawInput);  
+  if (!cleaned) throw new Error("Бодлогоо оруулна уу!");  
+  
+  // 1) Mongolian Percentage Phrases  
+  // A-ийн B%  
+  let m = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*[-]?\s*(?:ийн|ын)\s*([+-]?\d+(?:\.\d+)?)%\s*(?:нь\s*хэд\s*вэ\??)?$/i);  
+  if (m) {  
+    const A = Frac.fromString(m[1]);  
+    const B = Frac.fromString(m[2]);  
+    const dec = B.div(new Frac(100));  
+    const ans = A.mul(dec);  
+    const steps = [  
+      `<code>${B.toStr(true)}%</code> гэдэг нь зууны ${B.toStr(true)} буюу <code>${B.toStr(true)} / 100 = ${dec.toStr(true)}</code> гэсэн үг.`,  
+      `${A.toStr(true)}-ийн ${B.toStr(true)}%-ийг олохдоо үржүүлнэ: <code>${A.toStr(true)} × ${dec.toStr(true)} = ${ans.toStr(true)}</code>.`  
+    ];  
+    return { category: 'percent', type: 'value', value: ans, preferDec: true, steps };  
+  }  
+  
+  // A нь B-ийн хэдэн хувь вэ?  
+  m = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*нь\s*([+-]?\d+(?:\.\d+)?)\s*[-]?\s*(?:ийн|ын)\s*хэдэн\s*хувь(?:\s*вэ)?\??$/i);  
+  if (m) {  
+    const A = Frac.fromString(m[1]);  
+    const B = Frac.fromString(m[2]);  
+    const ratio = A.div(B);  
+    const ans = ratio.mul(new Frac(100));  
+    const steps = [  
+      `${A.toStr(true)} нь ${B.toStr(true)}-ийн ямар хэсэг болохыг олъё: <code>${A.toStr(true)} ÷ ${B.toStr(true)} = ${ratio.toStr(true)}</code>.`,  
+      `Хувь руу шилжүүлэхийн тулд 100%-аар үржүүлнэ: <code>${ratio.toStr(true)} × 100% = ${ans.toStr(true)}%</code>.`  
+    ];  
+    return { category: 'percent', type: 'percent_value', value: ans, preferDec: true, steps };  
+  }  
+  
+  // B% нь A бол бүх тоо хэд вэ?  
+  m = cleaned.match(/^([+-]?\d+(?:\.\d+)?)%\s*нь\s*([+-]?\d+(?:\.\d+)?)(?:\s*бол.*)?$/i);  
+  if (m) {  
+    const B = Frac.fromString(m[1]);  
+    const A = Frac.fromString(m[2]);  
+    const onePct = A.div(B);  
+    const ans = onePct.mul(new Frac(100));  
+    const steps = [  
+      `${B.toStr(true)}% нь ${A.toStr(true)}-тай тэнцүү тул эхлээд 1%-ийг олъё: <code>${A.toStr(true)} ÷ ${B.toStr(true)} = ${onePct.toStr(true)}</code>.`,  
+      `Бүх тоо (100%)-г олохдоо 100-аар үржүүлнэ: <code>${onePct.toStr(true)} × 100 = ${ans.toStr(true)}</code>.`  
+    ];  
+    return { category: 'percent', type: 'value', value: ans, preferDec: true, steps };  
+  }  
+  
+  // A + B% or A - B%  
+  m = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*([+-])\s*([+-]?\d+(?:\.\d+)?)%$/);  
+  if (m) {  
+    const A = Frac.fromString(m[1]);  
+    const op = m[2];  
+    const B = Frac.fromString(m[3]);  
+    const delta = A.mul(B).div(new Frac(100));  
+    const ans = op === '+' ? A.add(delta) : A.sub(delta);  
+    const steps = [  
+      `Эхлээд ${A.toStr(true)}-ийн ${B.toStr(true)}%-ийг олъё: <code>${A.toStr(true)} × ${B.toStr(true)}/100 = ${delta.toStr(true)}</code>.`,  
+      `${op === '+' ? 'Анхны тоон дээр нэмбэл' : 'Анхны тооноос хасвал'}: <code>${A.toStr(true)} ${op} ${delta.toStr(true)} = ${ans.toStr(true)}</code>.`  
+    ];  
+    return { category: 'percent', type: 'value', value: ans, preferDec: true, steps };  
+  }  
+  
+  // 2) Equation (has '=')  
+  if (cleaned.includes('=')) {  
+    const parts = cleaned.split('=');  
+    if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {  
+      throw new Error("Тэгшитгэл нь ганц '=' тэмдэгтэй, хоёр талтай байх ёстой.");  
+    }  
+    return solveEquation(parts[0], parts[1]);  
+  }  
+  
+  // 3) Numerical Expression  
+  const ast = parseAST(tokenizeMath(cleaned));  
+  const steps = [];  
+  const res = evalNumAST(ast, steps);  
+  if (steps.length === 0) {  
+    steps.push(`Өгөгдсөн утга нь хялбарчлагдсан <code>${res.val.toStr(res.isDec)}</code> байна.`);  
+  }  
+  return { category: 'numeric', type: 'value', value: res.val, preferDec: res.isDec, steps };  
+}  
+  
+/* =========================================================  
+   7. ANSWER CHECKER & SMART MISTAKE DETECTOR  
+   ========================================================= */  
+function parseUserNumbers(raw, allowPercent = false) {  
+  let s = normalizeMathInput(raw).trim();  
+  if (!s) return [];  
+  // Remove "x =" or "х ="  
+  s = s.replace(/x\s*=\s*/gi, '');  
+  s = s.replace(/%/g, '');  
+  // Split multiple answers by comma+space, semicolon, or "ба"  
+  const parts = s.split(/(?:\s*;\s*|\s*,\s+|\s+ба\s+)/).filter(Boolean);  
+  // If user wrote "7,-1" without space, split on comma if not decimal-like  
+  const finalParts = [];  
+  for (const p of parts) {  
+    if (p.includes(',') && !/^\d+,\d+$/.test(p)) {  
+      p.split(',').forEach(sub => { if (sub.trim()) finalParts.push(sub.trim()); });  
+    } else {  
+      finalParts.push(p.replace(',', '.'));  
+    }  
+  }  
+  
+  return finalParts.map(item => {  
+    const ast = parseAST(tokenizeMath(item));  
+    const dummy = [];  
+    return evalNumAST(ast, dummy).val;  
+  });  
+}  
+  
+function formatSolutionString(sol) {  
+  if (sol.type === 'none') return 'Шийдгүй';  
+  if (sol.type === 'infinite') return 'Төгсгөлгүй олон шийдтэй';  
+  if (sol.type === 'roots') {  
+    return sol.roots.map(r => `x = ${r.toStr(false)}`).join(', ');  
+  }  
+  if (sol.type === 'percent_value') {  
+    return `${sol.value.toStr(true)}%`;  
+  }  
+  const fStr = sol.value.toStr(sol.preferDec);  
+  if (!sol.preferDec && sol.value.d > 1 && sol.value.isTerminatingDecimal()) {  
+    return `${fStr} (буюу ${sol.value.toStr(true)})`;  
+  }  
+  return fStr;  
+}  
+  
+function detectCommonMistake(problemStr, userNums, sol) {  
+  if (sol.category === 'abs_equation' && sol.type === 'roots' && sol.roots.length === 2 && userNums.length === 1) {  
+    if (sol.roots.some(r => r.eq(userNums[0]))) {  
+      return `Та нэг шийдийг (<code>${userNums[0].toStr()}</code>) зөв олсон байна! Гэхдээ абсолют утгатай тэгшитгэл эерэг тоотой тэнцүү үед <b>2 шийдтэй</b> байдаг тул сөрөг тохиолдлыг бүү мартаарай.`;  
+    }  
+  }  
+  // Check naive fraction addition: a/b + c/d -> (a+c)/(b+d)  
+  const fMatch = problemStr.match(/^\s*(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)\s*$/);  
+  if (fMatch && userNums.length === 1) {  
+    const naive = new Frac(parseInt(fMatch[1]) + parseInt(fMatch[3]), parseInt(fMatch[2]) + parseInt(fMatch[4]));  
+    if (userNums[0].eq(naive)) {  
+      return `Та хүртвэрийг хүртвэртэй, хуваарийг хуваарьтай нь шууд нэмсэн байна (<code>${naive.toStr()}</code>). Бутархайг нэмэхийн тулд эхлээд заавал <b>ижил хуваарьт</b> оруулах ёстой!`;  
+    }  
+  }  
+  // Sign flip mistake for single root  
+  if (sol.type === 'roots' && sol.roots.length === 1 && userNums.length === 1) {  
+    if (userNums[0].eq(sol.roots[0].neg())) {  
+      return `Тооны утга зөв боловч <b>тэмдэг (+ / -)</b> эсрэг гарсан байна. Тэгшитгэлийн нөгөө тал руу шилжүүлэхдээ тэмдгийг солихоо шалгаарай.`;  
+    }  
+  }  
+  return null;  
+}  
+  
+function checkUserAnswer() {  
+  const probRaw = document.getElementById('problemInput').value.trim();  
+  const ansRaw = document.getElementById('userAnswerInput').value.trim();  
+  
+  if (!probRaw) { alert("Эхлээд бодлогоо оруулна уу."); return; }  
+  if (!ansRaw) { alert("Өөрийн бодсон хариугаа оруулна уу."); return; }  
+  
+  try {  
+    const sol = solveProblem(probRaw);  
+    const ansLower = ansRaw.toLowerCase();  
+  
+    let isCorrect = false;  
+    let userNums = [];  
+  
+    if (sol.type === 'none') {  
+      isCorrect = /шийдгүй|байхгүй|хоосон/.test(ansLower);  
+    } else if (sol.type === 'infinite') {  
+      isCorrect = /олон|бүх|дурын/.test(ansLower);  
+    } else {  
+      userNums = parseUserNumbers(ansRaw, sol.type === 'percent_value');  
+      if (sol.type === 'roots') {  
+        isCorrect = userNums.length === sol.roots.length &&  
+                    sol.roots.every(r => userNums.some(u => u.eq(r)));  
+      } else {  
+        isCorrect = userNums.length === 1 && userNums[0].eq(sol.value);  
+      }  
+    }  
+  
+    const hint = isCorrect ? null : detectCommonMistake(normalizeMathInput(probRaw), userNums, sol);  
+    renderTutorFeedback({ mode: isCorrect ? 'correct' : 'wrong', userRaw: ansRaw, sol, hint });  
+  } catch (err) {  
+    renderError(err.message);  
+  }  
+}  
+  
+function showDirectSolution() {  
+  const probRaw = document.getElementById('problemInput').value.trim();  
+  if (!probRaw) { alert("Эхлээд бодлогоо оруулна уу."); return; }  
+  try {  
+    const sol = solveProblem(probRaw);  
+    renderTutorFeedback({ mode: 'solution', sol });  
+  } catch (err) {  
+    renderError(err.message);  
+  }  
+}  
+  
+function renderTutorFeedback({ mode, userRaw, sol, hint }) {  
+  const box = document.getElementById('tutorBox');  
+  const avatar = document.getElementById('tutorAvatar');  
+  const title = document.getElementById('tutorStatusTitle');  
+  const msg = document.getElementById('tutorMessage');  
+  const hintEl = document.getElementById('tutorHint');  
+  const stepsEl = document.getElementById('tutorSteps');  
+  const finalEl = document.getElementById('tutorFinalAnswer');  
+  const finalTxt = document.getElementById('finalAnsText');  
+  
+  box.className = 'tutor-box show ' + (mode === 'correct' ? 'correct' : mode === 'wrong' ? 'wrong' : '');  
+  hintEl.style.display = 'none';  
+  stepsEl.innerHTML = '';  
+  
+  const solStr = formatSolutionString(sol);  
+  
+  if (mode === 'correct') {  
+    avatar.textContent = '✓';  
+    title.textContent = 'Зөв байна! Маш сайн! 🎉';  
+    msg.innerHTML = `Таны хариу (<span class="math-code">${escapeHtml(userRaw)}</span>) яг зөв байна. Баталгаа болон бодолтын товч дарааллыг харвал:`;  
+  } else if (mode === 'wrong') {  
+    avatar.textContent = '!';  
+    title.textContent = 'Хариу таарахгүй байна — хамтдаа бодъё';  
+    msg.innerHTML = `Таны оруулсан хариу (<span class="math-code">${escapeHtml(userRaw)}</span>) буруу байна. Санаа зоволтгүй, алхам алхмаар тайлбарыг дагаж хараарай:`;  
+    if (hint) {  
+      hintEl.style.display = 'block';  
+      hintEl.innerHTML = `💡 <b>Зөвлөгөө:</b> ${hint}`;  
+    }  
+  } else {  
+    avatar.textContent = 'AI';  
+    title.textContent = 'Алхам алхмаар бодолт';  
+    msg.innerHTML = `Бодлогыг хэрхэн бодохыг алхам бүрээр нь тайлбарлая:`;  
+  }  
+  
+  sol.steps.forEach((st, idx) => {  
+    const li = document.createElement('li');  
+    li.className = 'step-item';  
+    li.innerHTML = `<div class="step-num">${idx + 1}</div><div class="step-content">${st}</div>`;  
+    stepsEl.appendChild(li);  
+  });  
+  
+  finalEl.style.display = 'flex';  
+  finalTxt.textContent = solStr;  
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });  
+}  
+  
+function renderError(message) {  
+  const box = document.getElementById('tutorBox');  
+  box.className = 'tutor-box show wrong';  
+  document.getElementById('tutorAvatar').textContent = '?';  
+  document.getElementById('tutorStatusTitle').textContent = 'Бичиглэлээ шалгана уу';  
+  document.getElementById('tutorMessage').innerHTML = `<p style="color:#b91c1c;margin:0;">${escapeHtml(message)}</p>`;  
+  document.getElementById('tutorHint').style.display = 'none';  
+  document.getElementById('tutorSteps').innerHTML = '';  
+  document.getElementById('tutorFinalAnswer').style.display = 'none';  
+}  
+  
+function escapeHtml(s) {  
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');  
+}  
+  
+/* =========================================================  
+   8. PROBLEM GENERATOR (ALL 5 TOPICS, 3 DIFFICULTIES)  
+   ========================================================= */  
+function randInt(min, max) {  
+  return Math.floor(Math.random() * (max - min + 1)) + min;  
+}  
+function pick(arr) { return arr[randInt(0, arr.length - 1)]; }  
+  
+function makeProblem(topic, diff) {  
+  if (topic === 'mixed') {  
+    topic = pick(['fraction', 'decimal', 'percent', 'equation', 'abs']);  
+  }  
+  
+  if (topic === 'fraction') {  
+    if (diff === 'easy') {  
+      const d = pick([3, 4, 5, 6, 8]);  
+      const a = randInt(1, d - 1), b = randInt(1, d - 1);  
+      const op = pick(['+', '-']);  
+      return op === '+' ? `${a}/${d} + ${b}/${d}` : `${Math.max(a,b)}/${d} - ${Math.min(a,b)}/${d}`;  
+    }  
+    if (diff === 'medium') {  
+      const d1 = pick([2, 3, 4, 5, 6]), d2 = pick([3, 4, 5, 6, 8]);  
+      const a = randInt(1, d1 - 1), b = randInt(1, d2 - 1);  
+      const op = pick(['+', '-', '*', '/']);  
+      return `${a}/${d1} ${op} ${b}/${d2}`;  
+    }  
+    const d1 = pick([2, 3, 4]), d2 = pick([3, 4, 6]), d3 = pick([2, 5]);  
+    return `(${randInt(1, d1 - 1)}/${d1} + ${randInt(1, d2 - 1)}/${d2}) * ${randInt(1, d3)}/${d3}`;  
+  }  
+  
+  if (topic === 'decimal') {  
+    if (diff === 'easy') {  
+      const a = (randInt(11, 89) / 10).toFixed(1);  
+      const b = (randInt(11, 59) / 10).toFixed(1);  
+      return `${a} ${pick(['+', '-'])} ${b}`;  
+    }  
+    if (diff === 'medium') {  
+      const a = (randInt(12, 95) / 10).toFixed(1);  
+      const b = pick([0.2, 0.5, 1.5, 2.5, 4]);  
+      return `${a} * ${b}`;  
+    }  
+    const b = pick([0.4, 0.5, 1.2, 2.5]);  
+    const ans = randInt(2, 12);  
+    const a = Number((ans * b).toFixed(2));  
+    return `(${a} / ${b}) + ${(randInt(12, 45) / 10).toFixed(1)}`;  
+  }  
+  
+  if (topic === 'percent') {  
+    if (diff === 'easy') {  
+      const base = pick([100, 200, 300, 400, 500]);  
+      const pct = pick([10, 20, 25, 50]);  
+      return `${base}-ийн ${pct}%`;  
+    }  
+    if (diff === 'medium') {  
+      const base = pick([80, 120, 150, 240, 350]);  
+      const pct = pick([10, 15, 20, 30]);  
+      return pick([`${base}-ийн ${pct}%`, `${base} ${pick(['+', '-'])} ${pct}%`]);  
+    }  
+    const whole = pick([100, 200, 250, 400]);  
+    const pct = pick([15, 20, 25, 40]);  
+    const part = (whole * pct) / 100;  
+    return pick([`${part} нь ${whole}-ийн хэдэн хувь вэ?`, `${pct}% нь ${part} бол бүх тоо хэд вэ?`]);  
+  }  
+  
+  if (topic === 'equation') {  
+    if (diff === 'easy') {  
+      const x = randInt(2, 12);  
+      const a = randInt(2, 5);  
+      const b = randInt(1, 10);  
+      return pick([`x + ${b} = ${x + b}`, `${a}x = ${a * x}`]);  
+    }  
+    if (diff === 'medium') {  
+      const x = randInt(-5, 10) || 3;  
+      const a = randInt(2, 6);  
+      const b = randInt(1, 12);  
+      const op = pick(['+', '-']);  
+      const rhs = op === '+' ? a * x + b : a * x - b;  
+      return `${a}x ${op} ${b} = ${rhs}`;  
+    }  
+    const x = randInt(2, 9);  
+    const a = randInt(2, 4);  
+    const c = randInt(1, 5);  
+    const k = randInt(1, a - 1);  
+    const rhsVal = a * (x - c);  
+    const b = rhsVal - k * x;  
+    return `${a}(x - ${c}) = ${k === 1 ? '' : k}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}`;  
+  }  
+  
+  if (topic === 'abs') {  
+    if (diff === 'easy') {  
+      const a = randInt(-12, -2);  
+      const b = randInt(2, 10);  
+      return `|${a}| + ${b}`;  
+    }  
+    if (diff === 'medium') {  
+      const a = randInt(2, 8), b = randInt(a + 2, 15);  
+      const r = randInt(2, 7), c = randInt(1, 6);  
+      return pick([`2 * |${-a}| - |${a} - ${b}|`, `|x - ${c}| = ${r}`]);  
+    }  
+    const k = randInt(2, 4);  
+    const r = randInt(2, 6);  
+    const c = randInt(1, 5);  
+    const d = randInt(1, 8);  
+    return `${k}|x - ${c}| + ${d} = ${k * r + d}`;  
+  }  
+}  
+  
+let lastGenerated = '';  
+function generateSingleProblem() {  
+  const topic = document.getElementById('genTopic').value;  
+  const diff = document.getElementById('genDiff').value;  
+  lastGenerated = makeProblem(topic, diff);  
+  document.getElementById('genPreviewText').textContent = lastGenerated;  
+  document.getElementById('genPreviewBox').style.display = 'block';  
+}  
+  
+function loadGeneratedToSolver() {  
+  if (!lastGenerated) return;  
+  setSample(lastGenerated);  
+  switchTab('solve', document.querySelectorAll('.nav-btn')[0]);  
+}  
+  
+function generateQuizSet() {  
+  const topics = ['fraction', 'decimal', 'percent', 'equation', 'abs'];  
+  const list = topics.map(t => makeProblem(t, 'medium'));  
+  document.getElementById('customQuizInput').value = list.join('\n');  
+}  
+  
+/* =========================================================  
+   9. QUIZ & QR CODE SHARING (URL ENCODING)  
+   ========================================================= */  
+let activeQuiz = [];  
+let quizIdx = 0;  
+  
+function toBase64(str) {  
+  const bytes = new TextEncoder().encode(str);  
+  let bin = '';  
+  bytes.forEach(b => bin += String.fromCharCode(b));  
+  return btoa(bin);  
+}  
+  
+function fromBase64(b64) {  
+  const bin = atob(b64);  
+  const bytes = new Uint8Array(bin.length);  
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);  
+  return new TextDecoder().decode(bytes);  
+}  
+  
+function startQuiz(problems) {  
+  if (!problems.length) { alert("Дор хаяж нэг бодлого оруулна уу."); return; }  
+  activeQuiz = problems;  
+  quizIdx = 0;  
+  loadQuizIndex(0);  
+  switchTab('solve', document.querySelectorAll('.nav-btn')[0]);  
+}  
+  
+function loadQuizIndex(i) {  
+  quizIdx = i;  
+  const banner = document.getElementById('quizBanner');  
+  banner.classList.add('show');  
+  document.getElementById('quizProgress').textContent = `Бодлого ${i + 1} / ${activeQuiz.length}`;  
+  setSample(activeQuiz[i]);  
+}  
+  
+function nextQuizProblem() {  
+  if (!activeQuiz.length) return;  
+  const next = (quizIdx + 1) % activeQuiz.length;  
+  loadQuizIndex(next);  
+}  
+  
+function startQuizFromInput() {  
+  const lines = document.getElementById('customQuizInput').value  
+    .split('\n').map(s => s.trim()).filter(Boolean);  
+  startQuiz(lines);  
+}  
+  
+function getBaseCleanUrl() {  
+  return window.location.href.split('?')[0].split('#')[0];  
+}  
+  
+function buildShareUrl(mode) {  
+  const base = getBaseCleanUrl();  
+  if (mode === 'problem') {  
+    const p = document.getElementById('problemInput').value.trim();  
+    if (p) return `${base}?p=${encodeURIComponent(p)}`;  
+  }  
+  if (mode === 'quiz') {  
+    const lines = document.getElementById('customQuizInput').value  
+      .split('\n').map(s => s.trim()).filter(Boolean);  
+    if (lines.length) {  
+      return `${base}?quiz=${encodeURIComponent(toBase64(JSON.stringify(lines)))}`;  
+    }  
+  }  
+  return base;  
+}  
+  
+function renderQR() {  
+  const mode = document.getElementById('qrModeSelect').value;  
+  const url = buildShareUrl(mode);  
+  const urlBox = document.getElementById('qrUrlText');  
+  const qrEl = document.getElementById('qrcode');  
+  
+  urlBox.textContent = url;  
+  document.getElementById('fileWarning').style.display =  
+    window.location.protocol === 'file:' ? 'block' : 'none';  
+  
+  qrEl.innerHTML = '';  
+  if (typeof QRCode !== 'undefined') {  
+    try {  
+      new QRCode(qrEl, {  
+        text: url,  
+        width: 210,  
+        height: 210,  
+        colorDark: "#0f172a",  
+        colorLight: "#ffffff",  
+        correctLevel: QRCode.CorrectLevel.M  
+      });  
+    } catch (e) {  
+      qrEl.innerHTML = '<div style="font-size:13px;color:#64748b;padding:12px;">Өгөгдөл хэт урт байна. Бодлогын тоог цөөрүүлнэ үү.</div>';  
+    }  
+  } else {  
+    qrEl.innerHTML = '<div style="font-size:13px;color:#64748b;padding:12px;">Офлайн горимд QR зураг үүсгэхийн тулд интернэт холболт эсвэл доорх холбоосыг хуулж ашиглана уу.</div>';  
+  }  
+}  
+  
+function shareCurrentProblemQR() {  
+  document.getElementById('qrModeSelect').value = 'problem';  
+  switchTab('qr', document.querySelectorAll('.nav-btn')[2]);  
+}  
+  
+function shareGeneratedQR() {  
+  if (lastGenerated) {  
+    document.getElementById('problemInput').value = lastGenerated;  
+    document.getElementById('qrModeSelect').value = 'problem';  
+    switchTab('qr', document.querySelectorAll('.nav-btn')[2]);  
+  }  
+}  
+  
+function shareQuizQR() {  
+  const lines = document.getElementById('customQuizInput').value.trim();  
+  if (!lines) generateQuizSet();  
+  document.getElementById('qrModeSelect').value = 'quiz';  
+  switchTab('qr', document.querySelectorAll('.nav-btn')[2]);  
+}  
+  
+function copyShareUrl() {  
+  const txt = document.getElementById('qrUrlText').textContent;  
+  if (navigator.clipboard) {  
+    navigator.clipboard.writeText(txt).then(() => alert("Холбоосыг хууллаа!"));  
+  } else {  
+    prompt("Дараах холбоосыг хуулна уу:", txt);  
+  }  
+}  
+  
+/* =========================================================  
+   10. UI & MOBILE KEYPAD HELPERS  
+   ========================================================= */  
+function switchTab(name, btnEl) {  
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));  
+  document.getElementById('tab-' + name).classList.add('active');  
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));  
+  if (btnEl) btnEl.classList.add('active');  
+  if (name === 'qr') renderQR();  
+}  
+  
+function setSample(expr) {  
+  document.getElementById('problemInput').value = expr;  
+  document.getElementById('userAnswerInput').value = '';  
+  document.getElementById('tutorBox').classList.remove('show');  
+}  
+  
+function clearProblem() {  
+  document.getElementById('problemInput').value = '';  
+  document.getElementById('userAnswerInput').value = '';  
+  document.getElementById('tutorBox').classList.remove('show');  
+  document.getElementById('problemInput').focus();  
+}  
+  
+function insertKey(val) {  
+  const inp = document.getElementById('problemInput');  
+  const start = inp.selectionStart || inp.value.length;  
+  const end = inp.selectionEnd || inp.value.length;  
+  inp.value = inp.value.slice(0, start) + val + inp.value.slice(end);  
+  inp.focus();  
+  inp.setSelectionRange(start + val.length, start + val.length);  
+}  
+  
+function insertAbs() {  
+  const inp = document.getElementById('problemInput');  
+  const start = inp.selectionStart || inp.value.length;  
+  const end = inp.selectionEnd || inp.value.length;  
+  const selected = inp.value.slice(start, end);  
+  inp.value = inp.value.slice(0, start) + '|' + selected + '|' + inp.value.slice(end);  
+  inp.focus();  
+  const cursor = selected ? end + 2 : start + 1;  
+  inp.setSelectionRange(cursor, cursor);  
+}  
+  
+function backspaceKey() {  
+  const inp = document.getElementById('problemInput');  
+  const start = inp.selectionStart || inp.value.length;  
+  const end = inp.selectionEnd || inp.value.length;  
+  if (start !== end) {  
+    inp.value = inp.value.slice(0, start) + inp.value.slice(end);  
+    inp.setSelectionRange(start, start);  
+  } else if (start > 0) {  
+    inp.value = inp.value.slice(0, start - 1) + inp.value.slice(start);  
+    inp.setSelectionRange(start - 1, start - 1);  
+  }  
+  inp.focus();  
+}  
+  
+// Load problem or quiz from URL params (QR scan)  
+window.addEventListener('DOMContentLoaded', () => {  
+  const params = new URLSearchParams(window.location.search);  
+  const p = params.get('p');  
+  const q = params.get('quiz');  
+  if (p) {  
+    setSample(p);  
+  } else if (q) {  
+    try {  
+      const list = JSON.parse(fromBase64(q));  
+      if (Array.isArray(list) && list.length) {  
+        startQuiz(list);  
+      }  
+    } catch (e) { /* ignore malformed */ }  
+  }  
+});  
+</script>  </body>  
+  </html>
