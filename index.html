@@ -3,128 +3,596 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>МатБагш AI — Математикийн сургалтын апп</title>
+<title>МатБагш AI — Оноо цуглуулах сургалтын апп</title>
 <style>
-:root{--blue:#3157d5;--purple:#7554d8;--ink:#20243a;--muted:#68708a;--bg:#f4f6ff;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,var(--blue),var(--purple));color:white;padding:28px 18px 34px;text-align:center}
-header h1{margin:0 0 8px;font-size:27px}header p{margin:0;opacity:.92}
-main{max-width:760px;margin:-18px auto 40px;padding:0 14px}
-.card{background:white;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 6px 24px #263b8010}
-h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:14px}
-input,select{width:100%;padding:14px;border:1px solid #dce1f2;border-radius:12px;font:inherit;margin:7px 0 12px;background:white}
-button{border:0;border-radius:12px;padding:13px 17px;background:var(--blue);color:white;font-weight:700;font-size:15px;cursor:pointer}
-button.secondary{background:#edf0ff;color:var(--blue)}.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
-.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.topic{padding:8px 12px;background:#edf0ff;color:#334da8;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer}
-.result{background:#f5f7ff;border-radius:12px;padding:14px;margin-top:14px;white-space:pre-wrap;line-height:1.6;min-height:48px}
-.good{color:#167b4b;font-weight:700}.bad{color:#b33b46;font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 28px}
+:root{
+  --blue:#2f55d4;
+  --purple:#6e4fd6;
+  --ink:#1d2238;
+  --muted:#646d88;
+  --bg:#f2f5ff;
+  --card:#ffffff;
+  --line:#dfe5f7;
+  --good:#157a4b;
+  --bad:#b63846;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+}
+header{
+  background:linear-gradient(125deg,var(--blue),var(--purple));
+  color:#fff;
+  padding:22px 16px 26px;
+}
+.head-inner{
+  max-width:760px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;font-size:14px;opacity:.92}
+.score-pill{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(6px);
+  padding:10px 14px;
+  border-radius:14px;
+  font-weight:700;
+  font-size:14px;
+  text-align:right;
+}
+nav{
+  max-width:760px;
+  margin:-16px auto 14px;
+  padding:0 14px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.nav-btn{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 8px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(34,53,120,.08);
+}
+.nav-btn.active{
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--blue);
+}
+main{
+  max-width:760px;
+  margin:0 auto 44px;
+  padding:0 14px;
+}
+.screen{display:none}
+.screen.active{display:block}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:14px;
+  box-shadow:0 8px 24px rgba(34,53,120,.07);
+}
+h2{margin:0 0 10px;font-size:19px}
+.muted{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  font:inherit;
+  margin-bottom:12px;
+  background:#fff;
+  color:var(--ink);
+}
+button{
+  border:0;
+  border-radius:12px;
+  padding:13px 16px;
+  background:var(--blue);
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+}
+button.secondary{background:#edf1ff;color:var(--blue)}
+button.ghost{background:#f3f5fc;color:var(--muted)}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row button{flex:1;min-width:120px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#edf1ff;
+  color:#2f49a8;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  border:1px solid transparent;
+}
+.chip.active{
+  background:var(--blue);
+  color:#fff;
+}
+.result{
+  background:#f5f7ff;
+  border-radius:12px;
+  padding:14px;
+  margin-top:14px;
+  white-space:pre-wrap;
+  line-height:1.6;
+  min-height:52px;
+}
+.good{color:var(--good);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.stat-box{
+  background:#f5f7ff;
+  border-radius:14px;
+  padding:14px;
+}
+.stat-num{font-size:22px;font-weight:800;color:var(--blue)}
+.stat-label{font-size:13px;color:var(--muted);margin-top:2px}
+.problem-box{
+  background:#f5f7ff;
+  border-left:4px solid var(--blue);
+  border-radius:12px;
+  padding:16px;
+  margin:12px 0;
+  font-size:18px;
+  font-weight:700;
+}
 </style>
 </head>
 <body>
-<header><h1>📘 МатБагш AI</h1><p>Математикаа алхам алхмаар ойлгож бодъё!</p></header>
+
+<header>
+  <div class="head-inner">
+    <div>
+      <h1>📘 МатБагш AI</h1>
+      <p id="welcomeText">Нэрээ бичээд оноогоо цуглуулж эхлээрэй!</p>
+    </div>
+    <div class="score-pill" id="headerScore">⭐ 0 оноо</div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" id="tab-home" onclick="showScreen('home')">👤 Нэвтрэх</button>
+  <button class="nav-btn" id="tab-solve" onclick="showScreen('solve')">🧮 Бодлого</button>
+  <button class="nav-btn" id="tab-quiz" onclick="showScreen('quiz')">🎯 Дасгал</button>
+</nav>
+
 <main>
-<section class="card">
-<h2>🧮 Бодлого бодох</h2>
-<div class="topics">
-<span class="topic" onclick="fill('2/3 + 1/6')">Бутархай</span>
-<span class="topic" onclick="fill('0.25 + 1.5')">Аравтын бутархай</span>
-<span class="topic" onclick="fill('25% * 200')">Хувь</span>
-<span class="topic" onclick="fill('2*x + 5 = 13')">Тэгшитгэл</span>
-<span class="topic" onclick="fill('| -7 |')">Абсолют утга</span>
-</div>
-<label for="problem"><b>Бодлогоо бичээрэй</b></label>
-<input id="problem" placeholder="Жишээ: 3/4 + 1/2 эсвэл 2*x + 5 = 13">
-<div class="row"><button onclick="solve()">Бодох</button><button class="secondary" onclick="clearAll()">Арилгах</button></div>
-<div id="answer" class="result">Хариу болон бодолтын тайлбар энд гарна.</div>
-</section>
+  <!-- 1. НЭВТРЭХ / НҮҮР ХЭСЭГ -->
+  <section class="screen active" id="screen-home">
+    <div class="card">
+      <h2>Сурагчийн бүртгэл</h2>
+      <p class="muted">Нэрээ оруулаад хадгалбал таны оноо болон бодсон бодлогын тоо энэ төхөөрөмж дээр хадгалагдана.</p>
+      <label for="playerNameInput">Чиний нэр</label>
+      <input id="playerNameInput" placeholder="Жишээ: Дээгий">
+      <div class="row">
+        <button onclick="savePlayer()">Нэвтрэх / Хадгалах</button>
+        <button class="secondary" onclick="showScreen('quiz')">Дасгал эхлүүлэх →</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statScore">0</div>
+          <div class="stat-label">Нийт оноо</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statSolved">0</div>
+          <div class="stat-label">Зөв бодсон дасгал</div>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="ghost" onclick="resetProgress()">Оноог тэглэх</button>
+      </div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>✍️ Хариугаа шалгах</h2>
-<label for="checkProblem">Бодлогоо оруулах</label>
-<input id="checkProblem" placeholder="Жишээ: 3/4 + 1/2 эсвэл 12 + 8">
-<label for="studentAnswer">Чиний хариу</label>
-<input id="studentAnswer" inputmode="decimal" placeholder="Хариугаа тоогоор бич">
-<button onclick="checkAnswer()">Хариу шалгах</button>
-<div id="checkResult" class="result">Хариугаа шалгуулаарай.</div>
-</section>
+  <!-- 2. БОДЛОГО БОДОХ ХЭСЭГ -->
+  <section class="screen" id="screen-solve">
+    <div class="card">
+      <h2>Бодлого бодох &amp; Тайлбар</h2>
+      <p class="muted">Жишээ товч дээр дарах эсвэл өөрийн бодлогыг бичиж бодоорой.</p>
+      <div class="chips">
+        <span class="chip" onclick="fillProblem('2/3 + 1/6')">Бутархай</span>
+        <span class="chip" onclick="fillProblem('0.25 + 1.75')">Аравтын бутархай</span>
+        <span class="chip" onclick="fillProblem('25% * 200')">Хувь</span>
+        <span class="chip" onclick="fillProblem('2^4')">Зэргийн чанар</span>
+        <span class="chip" onclick="fillProblem('2*x + 5 = 13')">Тэгшитгэл</span>
+        <span class="chip" onclick="fillProblem('|-12|')">Абсолют утга</span>
+      </div>
+      <label for="problemInput">Бодлогоо бичээрэй</label>
+      <input id="problemInput" placeholder="Жишээ: 2^4, x^2 * x^3, 3/4 + 1/2 эсвэл 2*x + 5 = 13">
+      <div class="row">
+        <button onclick="solveProblem()">Бодох</button>
+        <button class="secondary" onclick="clearSolver()">Арилгах</button>
+      </div>
+      <div class="result" id="solveResult">Хариу болон бодолтын тайлбар энд гарна.</div>
+    </div>
+  </section>
 
-<section class="card">
-<h2>🎲 Дасгал ажил</h2>
-<p class="muted">Санамсаргүй энгийн бодлого үүсгэж өөрийгөө сориорой.</p>
-<div class="row">
-  <button onclick="generate()">Шинэ бодлого</button>
-  <button class="secondary" onclick="showPracticeAnswer()">Хариу харах</button>
-</div>
-<div id="practice" class="result">Энд дасгал гарна.</div>
-</section>
-
-<section class="card">
-<h2>ℹ️ Аппын тухай</h2>
-<p class="muted">Энэ бол үнэгүй, энгийн математик туслахын эхний хувилбар. Тоон илэрхийлэл болон нэг хувьсагчтай энгийн тэгшитгэлийг бодож, суурь тайлбар өгнө.</p>
-</section>
+  <!-- 3. ДАСГАЛ & ОНОО ЦУГЛУУЛАХ ХЭСЭГ -->
+  <section class="screen" id="screen-quiz">
+    <div class="card">
+      <h2>Дасгал ажил (Оноо цуглуулах)</h2>
+      <p class="muted">Түвшингээ сонгоод шинэ бодлого авна. Зөв хариулбал оноо нэмэгдэнэ!</p>
+      <div class="chips">
+        <span class="chip active" id="lvl-easy" onclick="setLevel('easy')">Амархан (+10)</span>
+        <span class="chip" id="lvl-medium" onclick="setLevel('medium')">Дунд (+20)</span>
+        <span class="chip" id="lvl-hard" onclick="setLevel('hard')">Хүнд (+30)</span>
+      </div>
+      <div class="row">
+        <button onclick="newQuiz()">Шинэ бодлого</button>
+        <button class="secondary" onclick="revealHint()">Хариу харах</button>
+      </div>
+      <div class="problem-box" id="quizQuestion">“Шинэ бодлого” товчийг дарж эхлээрэй.</div>
+      <label for="quizAnswerInput">Чиний хариу</label>
+      <input id="quizAnswerInput" inputmode="decimal" placeholder="Хариугаа тоогоор бич">
+      <button onclick="submitQuizAnswer()">Хариу илгээх</button>
+      <div class="result" id="quizFeedback">Хариугаа бичээд шалгаарай.</div>
+    </div>
+  </section>
 </main>
-<footer>МатБагш AI · Суралцахад амжилт хүсье!</footer>
 
 <script>
-let currentPracticeAns = null;
+const STORAGE_KEY = 'matbagsh_ai_user_v1';
+let state = {
+  name: '',
+  score: 0,
+  solved: 0
+};
+let currentLevel = 'easy';
+let currentQuiz = null;
 
-function fill(s){document.getElementById('problem').value=s}
-function clearAll(){document.getElementById('problem').value='';document.getElementById('answer').textContent='Хариу болон бодолтын тайлбар энд гарна.'}
-function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
-
-function solve(){
- const s=document.getElementById('problem').value.trim(),out=document.getElementById('answer');
- if(!s){out.textContent='Эхлээд бодлогоо бичээрэй.';return}
- try{
-  let eq=s.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
-  if(eq){let a=+eq[1],b=(eq[2]==='+'?1:-1)*(+eq[3]),c=+eq[4];if(!a)throw Error('x-ийн коэффициент 0 байна.');let x=(c-b)/a;out.textContent=`Алхам 1: ${a}x ${b>=0?'+':'−'} ${Math.abs(b)} = ${c}\nАлхам 2: Тогтмол тоог нөгөө талд шилжүүлнэ.\nАлхам 3: x = (${c} ${b>=0?'−':'+'} ${Math.abs(b)}) ÷ ${a}\nХариу: x = ${Number(x.toFixed(8))}`;return}
-  let abs=s.match(/^\|\s*(-?\d+(?:\.\d+)?)\s*\|$/);if(abs){out.textContent=`Абсолют утга нь тооны 0-ээс алслах зай.\nХариу: ${Math.abs(+abs[1])}`;return}
-  let f=s.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*([+-])\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
-  if(f){let a=+f[1],b=+f[2],c=+f[4],d=+f[5];if(!b||!d)throw Error('Хуваарь 0 байж болохгүй.');let n=a*d+(f[3]==='+'?1:-1)*c*b,den=b*d,g=gcd(n,den);n/=g;den/=g;let dec=n/den;out.textContent=`Ижил хуваарьт оруулна:\n${a}/${b} ${f[3]} ${c}/${d}\n= (${a}×${d} ${f[3]} ${c}×${b}) / (${b}×${d})\n= ${n}/${den}\nХариу: ${n}/${den} = ${Number(dec.toFixed(8))}`;return}
-  if(!/^[0-9+\-*/().%\s]+$/.test(s))throw Error('Энэ хувилбар зөвхөн тоон илэрхийлэл, энгийн тэгшитгэл бодно.');
-  let expr=s.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
-  if(!expr.trim())throw Error('Бодлогоо шалгаарай.');
-  let val=Function('"use strict";return ('+expr+')')();
-  if(!Number.isFinite(val))throw Error('Илэрхийллийг шалгаарай.');
-  out.textContent=`Илэрхийлэл: ${s}\nҮйлдлийн дарааллыг баримталж бодно.\nХариу: ${Number(val.toFixed(10))}`;
- }catch(e){out.textContent='Алдаа: '+e.message}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.name = parsed.name || '';
+      state.score = Number(parsed.score) || 0;
+      state.solved = Number(parsed.solved) || 0;
+    }
+  }catch(e){}
+  document.getElementById('playerNameInput').value = state.name;
+  renderStats();
 }
 
-function checkAnswer(){
- const p=document.getElementById('checkProblem').value.trim(),a=document.getElementById('studentAnswer').value.trim(),r=document.getElementById('checkResult');
- if(!p||!a){r.textContent='Бодлого болон хариугаа хоёуланг нь бичээрэй.';return}
- let expected;
- try{
-  let m=p.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
-  if(m)expected=(+m[4]-((m[2]==='+'?1:-1)*(+m[3])))/+m[1];
-  else if(/^[0-9+\-*/().%\s]+$/.test(p))expected=Function('"use strict";return ('+p.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')();
-  else {r.textContent='Энэ бодлогын хариуг автоматаар шалгаж чадсангүй.';return}
- }catch(e){r.textContent='Бодлогыг уншиж чадсангүй.';return}
- let given=Number(a.replace(',','.'));
- if(!Number.isFinite(given)){r.textContent='Хариугаа тоогоор бичээрэй.';return}
- r.innerHTML=Math.abs(given-expected)<1e-8?'<span class="good">Зөв байна! Маш сайн! 🎉</span>':'<span class="bad">Одоохондоо буруу байна.</span> Зөв хариу: '+Number(expected.toFixed(8));
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+  renderStats();
 }
 
-function generate(){
- let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;
- let ops=[{sym:'+',js:'+'},{sym:'−',js:'-'},{sym:'×',js:'*'}];
- let op=ops[Math.floor(Math.random()*3)];
- currentPracticeAns = op.js==='+'?a+b : op.js==='-'?a-b : a*b;
- document.getElementById('practice').textContent=`Бодлого: ${a} ${op.sym} ${b} = ?\n(Бодлого автоматаар “Хариугаа шалгах” хэсэгт орлоо)`;
- document.getElementById('checkProblem').value = `${a} ${op.js} ${b}`;
- document.getElementById('studentAnswer').value = '';
- document.getElementById('checkResult').textContent = 'Хариугаа бичээд шалгаарай.';
+function renderStats(){
+  const labelName = state.name ? state.name : 'Сурагч';
+  document.getElementById('welcomeText').textContent = state.name
+    ? `Сайн байна уу, ${state.name}! Оноогоо өсгөөрэй.`
+    : 'Нэрээ бичээд оноогоо цуглуулж эхлээрэй!';
+  document.getElementById('headerScore').textContent = `${labelName} · ⭐ ${state.score} оноо`;
+  document.getElementById('statScore').textContent = state.score;
+  document.getElementById('statSolved').textContent = state.solved;
 }
 
-function showPracticeAnswer(){
- const p=document.getElementById('practice');
- if(currentPracticeAns===null){p.textContent='Эхлээд "Шинэ бодлого" товчийг дарна уу.';return}
- if(!p.textContent.includes('Зөв хариу:')){
-   p.textContent += `\nЗөв хариу: ${currentPracticeAns}`;
- }
+function savePlayer(){
+  const n = document.getElementById('playerNameInput').value.trim();
+  if(!n){
+    alert('Эхлээд нэрээ бичээрэй.');
+    return;
+  }
+  state.name = n;
+  saveState();
+  showScreen('quiz');
+  if(!currentQuiz) newQuiz();
 }
+
+function resetProgress(){
+  state.score = 0;
+  state.solved = 0;
+  saveState();
+  document.getElementById('quizFeedback').textContent = 'Оноо 0 болж шинэчлэгдлээ.';
+}
+
+function showScreen(name){
+  ['home','solve','quiz'].forEach(id=>{
+    document.getElementById('screen-'+id).classList.toggle('active', id===name);
+    document.getElementById('tab-'+id).classList.toggle('active', id===name);
+  });
+}
+
+function fillProblem(val){
+  document.getElementById('problemInput').value = val;
+}
+
+function clearSolver(){
+  document.getElementById('problemInput').value = '';
+  document.getElementById('solveResult').textContent = 'Хариу болон бодолтын тайлбар энд гарна.';
+}
+
+function gcd(a,b){
+  return b ? gcd(b, a % b) : Math.abs(a);
+}
+
+function solvePowerProblem(s){
+  const clean = s.replace(/\s+/g, '');
+
+  // 1. Зэргийн зэрэг: (x^a)^b эсвэл (2^a)^b
+  const powOfPow = clean.match(/^\(([a-zA-Z]+|-?\d+)\^(-?\d+)\)\^(-?\d+)$/);
+  if(powOfPow){
+    const base = powOfPow[1];
+    const m = +powOfPow[2];
+    const n = +powOfPow[3];
+    const exp = m * n;
+    if(/^-?\d+$/.test(base)){
+      const numBase = +base;
+      const val = Math.pow(numBase, exp);
+      return `Зэргийн чанар: (a^m)^n = a^(m×n)\n` +
+        `Алхам 1: (${numBase}^${m})^${n} = ${numBase}^(${m}×${n}) = ${numBase}^${exp}\n` +
+        `Хариу: ${Number(val.toFixed(8))}`;
+    }
+    return `Зэргийн чанар: (a^m)^n = a^(m×n)\n` +
+      `Алхам 1: Зэргийн илтгэгчүүдийг үржүүлнэ: ${m} × ${n} = ${exp}\n` +
+      `Хариу: ${base}^${exp}`;
+  }
+
+  // 2. Ижил суурьтай зэргийн үржвэр: x^a * x^b эсвэл 2^a * 2^b
+  const mulPow = clean.match(/^([a-zA-Z]+|-?\d+)\^(-?\d+)\*([a-zA-Z]+|-?\d+)\^(-?\d+)$/);
+  if(mulPow && mulPow[1] === mulPow[3]){
+    const base = mulPow[1];
+    const m = +mulPow[2];
+    const n = +mulPow[4];
+    const exp = m + n;
+    if(/^-?\d+$/.test(base)){
+      const numBase = +base;
+      const val = Math.pow(numBase, exp);
+      return `Зэргийн чанар: a^m · a^n = a^(m+n)\n` +
+        `Алхам 1: Суурь ижил (${numBase}) тул зэргийг нэмнэ: ${m} + ${n} = ${exp}\n` +
+        `Хариу: ${numBase}^${exp} = ${Number(val.toFixed(8))}`;
+    }
+    return `Зэргийн чанар: a^m · a^n = a^(m+n)\n` +
+      `Алхам 1: Суурь ижил (${base}) тул зэргийг нэмнэ: ${m} + ${n} = ${exp}\n` +
+      `Хариу: ${base}^${exp}`;
+  }
+
+  // 3. Ижил суурьтай зэргийн хуваагдал: x^a / x^b эсвэл 2^a / 2^b
+  const divPow = clean.match(/^([a-zA-Z]+|-?\d+)\^(-?\d+)\/([a-zA-Z]+|-?\d+)\^(-?\d+)$/);
+  if(divPow && divPow[1] === divPow[3]){
+    const base = divPow[1];
+    const m = +divPow[2];
+    const n = +divPow[4];
+    const exp = m - n;
+    if(/^-?\d+$/.test(base)){
+      const numBase = +base;
+      const val = Math.pow(numBase, exp);
+      return `Зэргийн чанар: a^m ÷ a^n = a^(m−n)\n` +
+        `Алхам 1: Суурь ижил (${numBase}) тул зэргийг хасна: ${m} − ${n} = ${exp}\n` +
+        `Хариу: ${numBase}^${exp} = ${Number(val.toFixed(8))}`;
+    }
+    return `Зэргийн чанар: a^m ÷ a^n = a^(m−n)\n` +
+      `Алхам 1: Суурь ижил (${base}) тул зэргийг хасна: ${m} − ${n} = ${exp}\n` +
+      `Хариу: ${base}^${exp}`;
+  }
+
+  // 4. Бутархайн зэрэг: (a/b)^n
+  const fracPow = clean.match(/^\((-?\d+)\/(-?\d+)\)\^(-?\d+)$/);
+  if(fracPow){
+    const a = +fracPow[1];
+    const b = +fracPow[2];
+    const n = +fracPow[3];
+    if(!b) throw new Error('Хуваарь 0 байж болохгүй.');
+    const num = Math.pow(a, n);
+    const den = Math.pow(b, n);
+    const g = gcd(num, den);
+    const sn = num / g;
+    const sd = den / g;
+    return `Зэргийн чанар: (a/b)^n = a^n / b^n\n` +
+      `Алхам 1: Хүртвэр ба хуваарийг тус бүрд нь ${n}-р зэрэгт дэвшүүлнэ.\n` +
+      `Хариу: ${sd === 1 ? sn : sn + '/' + sd} (${Number((sn/sd).toFixed(8))})`;
+  }
+
+  // 5. Энгийн тоон зэрэг: a^n эсвэл (-a)^n
+  const singlePow = clean.match(/^\(?(-?\d+(?:\.\d+)?)\)?\^(-?\d+)$/);
+  if(singlePow){
+    const base = +singlePow[1];
+    const exp = +singlePow[2];
+    const val = Math.pow(base, exp);
+    if(!Number.isFinite(val)) throw new Error('Зэргийн утга тодорхойгүй байна.');
+    return `Зэргийн чанар: a^n нь a-г өөрийг нь n удаа үржүүлэх үйлдэл.\n` +
+      `Алхам 1: (${base})^${exp}\n` +
+      `Хариу: ${Number(val.toFixed(8))}`;
+  }
+
+  return null;
+}
+
+function solveProblem(){
+  const s = document.getElementById('problemInput').value.trim();
+  const out = document.getElementById('solveResult');
+  if(!s){
+    out.textContent = 'Эхлээд бодлогоо бичээрэй.';
+    return;
+  }
+  try{
+    const powerRes = solvePowerProblem(s);
+    if(powerRes !== null){
+      out.textContent = powerRes;
+      return;
+    }
+
+    const eq = s.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
+    if(eq){
+      const a = +eq[1];
+      const b = (eq[2] === '+' ? 1 : -1) * (+eq[3]);
+      const c = +eq[4];
+      if(!a) throw new Error('x-ийн коэффициент 0 байж болохгүй.');
+      const x = (c - b) / a;
+      out.textContent =
+        `Алхам 1: ${a}x ${b >= 0 ? '+' : '−'} ${Math.abs(b)} = ${c}\n` +
+        `Алхам 2: Тогтмол тоог нөгөө талд шилжүүлнэ.\n` +
+        `Алхам 3: x = (${c} ${b >= 0 ? '−' : '+'} ${Math.abs(b)}) ÷ ${a}\n` +
+        `Хариу: x = ${Number(x.toFixed(8))}`;
+      return;
+    }
+
+    const abs = s.match(/^\|\s*(-?\d+(?:\.\d+)?)\s*\|$/);
+    if(abs){
+      out.textContent = `Абсолют утга нь тооны 0-ээс алслах зай.\nХариу: ${Math.abs(+abs[1])}`;
+      return;
+    }
+
+    const fr = s.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*([+-])\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
+    if(fr){
+      const a = +fr[1], b = +fr[2], c = +fr[4], d = +fr[5];
+      if(!b || !d) throw new Error('Хуваарь 0 байж болохгүй.');
+      let n = a*d + (fr[3] === '+' ? 1 : -1) * c*b;
+      let den = b*d;
+      const g = gcd(n, den);
+      n /= g; den /= g;
+      out.textContent =
+        `Ижил хуваарьт оруулна:\n${a}/${b} ${fr[3]} ${c}/${d}\n` +
+        `Хариу: ${n}/${den} = ${Number((n/den).toFixed(8))}`;
+      return;
+    }
+
+    if(!/^[0-9+\-*/().%\s]+$/.test(s)){
+      throw new Error('Энэ хэсэг зэргийн чанар, тоон илэрхийлэл, бутархай, хувь, абсолют утга болон энгийн тэгшитгэл бодно.');
+    }
+    const expr = s.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)').replace(/\^/g, '**');
+    const val = Function('"use strict"; return (' + expr + ')')();
+    if(!Number.isFinite(val)) throw new Error('Илэрхийллийг шалгаарай.');
+    out.textContent = `Илэрхийлэл: ${s}\nҮйлдлийн дарааллыг баримталж бодно.\nХариу: ${Number(val.toFixed(10))}`;
+  }catch(err){
+    out.textContent = 'Алдаа: ' + err.message;
+  }
+}
+
+function setLevel(lvl){
+  currentLevel = lvl;
+  ['easy','medium','hard'].forEach(k=>{
+    document.getElementById('lvl-'+k).classList.toggle('active', k===lvl);
+  });
+  newQuiz();
+}
+
+function randInt(min, max){
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function newQuiz(){
+  let text = '', answer = 0, points = 10;
+
+  if(currentLevel === 'easy'){
+    points = 10;
+    const a = randInt(5, 30), b = randInt(2, 20);
+    const op = ['+','-','*'][randInt(0,2)];
+    answer = op==='+' ? a+b : op==='-' ? a-b : a*b;
+    text = `${a} ${op==='*'?'×':op==='-'?'−':'+'} ${b} = ?`;
+  } else if(currentLevel === 'medium'){
+    points = 20;
+    const type = randInt(0, 2);
+    if(type === 0){
+      const a = randInt(25, 120), b = randInt(15, 90);
+      const isAdd = Math.random() < 0.5;
+      answer = isAdd ? a+b : a-b;
+      text = `${a} ${isAdd?'+':'−'} ${b} = ?`;
+    } else if(type === 1){
+      const a = randInt(12, 35), b = randInt(3, 12);
+      answer = a * b;
+      text = `${a} × ${b} = ?`;
+    } else {
+      const pct = [10,20,25,50][randInt(0,3)];
+      const base = randInt(2, 20) * 10;
+      answer = (pct / 100) * base;
+      text = `${pct}% × ${base} = ?`;
+    }
+  } else {
+    points = 30;
+    const type = randInt(0, 1);
+    if(type === 0){
+      const a = randInt(2, 9);
+      const x = randInt(-15, 25);
+      const b = randInt(-20, 25);
+      const c = a * x + b;
+      answer = x;
+      text = `${a}x ${b>=0?'+':'−'} ${Math.abs(b)} = ${c}  (x-ийг ол)`;
+    } else {
+      const a = randInt(20, 80), b = randInt(5, 25), c = randInt(2, 8);
+      answer = a + b * c;
+      text = `${a} + ${b} × ${c} = ?`;
+    }
+  }
+
+  currentQuiz = { text, answer, points, claimed: false, revealed: false };
+  document.getElementById('quizQuestion').textContent = text;
+  document.getElementById('quizAnswerInput').value = '';
+  document.getElementById('quizFeedback').textContent = `Энэ бодлогыг зөв бодвол +${points} оноо авна.`;
+}
+
+function revealHint(){
+  if(!currentQuiz){
+    document.getElementById('quizFeedback').textContent = 'Эхлээд “Шинэ бодлого” дарна уу.';
+    return;
+  }
+  currentQuiz.revealed = true;
+  document.getElementById('quizFeedback').innerHTML =
+    `Зөв хариу: <b>${Number(currentQuiz.answer.toFixed(6))}</b> (Хариуг харсан тул энэ бодлогод оноо нэмэгдэхгүй).`;
+}
+
+function submitQuizAnswer(){
+  if(!currentQuiz){
+    document.getElementById('quizFeedback').textContent = 'Эхлээд “Шинэ бодлого” дарна уу.';
+    return;
+  }
+  const raw = document.getElementById('quizAnswerInput').value.trim().replace(',', '.');
+  const given = Number(raw);
+  if(!raw || !Number.isFinite(given)){
+    document.getElementById('quizFeedback').textContent = 'Хариугаа тоогоор зөв бичээрэй.';
+    return;
+  }
+
+  if(Math.abs(given - currentQuiz.answer) < 1e-6){
+    if(!currentQuiz.claimed && !currentQuiz.revealed){
+      currentQuiz.claimed = true;
+      state.score += currentQuiz.points;
+      state.solved += 1;
+      saveState();
+      document.getElementById('quizFeedback').innerHTML =
+        `<span class="good">Маш зөв! +${currentQuiz.points} оноо авлаа 🎉</span>`;
+    } else {
+      document.getElementById('quizFeedback').innerHTML =
+        `<span class="good">Зөв байна!</span> Энэ бодлогын оноо аль хэдийн тооцогдсон эсвэл хариу нь харагдсан байна.`;
+    }
+  } else {
+    document.getElementById('quizFeedback').innerHTML =
+      `<span class="bad">Одоохондоо буруу байна.</span> Дахин бодоод шалгаарай!`;
+  }
+}
+
+loadState();
 </script>
 </body>
 </html>
+
 
