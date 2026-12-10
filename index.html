@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="mn">
 <head>
 <meta charset="UTF-8">
@@ -38,43 +38,48 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 28p
 <div class="row"><button onclick="solve()">Бодох</button><button class="secondary" onclick="clearAll()">Арилгах</button></div>
 <div id="answer" class="result">Хариу болон бодолтын тайлбар энд гарна.</div>
 </section>
+
 <section class="card">
 <h2>✍️ Хариугаа шалгах</h2>
-<label for="checkProblem">Бодлогын хариуг оруулах</label>
-<input id="checkProblem" placeholder="Жишээ: 1.5">
+<label for="checkProblem">Бодлогоо оруулах</label>
+<input id="checkProblem" placeholder="Жишээ: 3/4 + 1/2 эсвэл 12 + 8">
 <label for="studentAnswer">Чиний хариу</label>
-<input id="studentAnswer" placeholder="Хариугаа бич">
+<input id="studentAnswer" inputmode="decimal" placeholder="Хариугаа тоогоор бич">
 <button onclick="checkAnswer()">Хариу шалгах</button>
 <div id="checkResult" class="result">Хариугаа шалгуулаарай.</div>
 </section>
+
 <section class="card">
 <h2>🎲 Дасгал ажил</h2>
-<p class="muted">Санамсаргүй энгийн бодлого үүсгээрэй.</p>
-<button onclick="generate()">Шинэ бодлого</button>
+<p class="muted">Санамсаргүй энгийн бодлого үүсгэж өөрийгөө сориорой.</p>
+<div class="row">
+  <button onclick="generate()">Шинэ бодлого</button>
+  <button class="secondary" onclick="showPracticeAnswer()">Хариу харах</button>
+</div>
 <div id="practice" class="result">Энд дасгал гарна.</div>
 </section>
+
 <section class="card">
 <h2>ℹ️ Аппын тухай</h2>
-<p class="muted">Энэ бол үнэгүй, энгийн математик туслахын эхний хувилбар. Тоон илэрхийлэл болон нэг хувьсагчтай энгийн тэгшитгэлийг бодож, суурь тайлбар өгнө. Энэ хувилбар нь зураг таних эсвэл бодит AI чат биш.</p>
+<p class="muted">Энэ бол үнэгүй, энгийн математик туслахын эхний хувилбар. Тоон илэрхийлэл болон нэг хувьсагчтай энгийн тэгшитгэлийг бодож, суурь тайлбар өгнө.</p>
 </section>
 </main>
 <footer>МатБагш AI · Суралцахад амжилт хүсье!</footer>
+
 <script>
+let currentPracticeAns = null;
+
 function fill(s){document.getElementById('problem').value=s}
 function clearAll(){document.getElementById('problem').value='';document.getElementById('answer').textContent='Хариу болон бодолтын тайлбар энд гарна.'}
 function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
-function frac(s){
- const m=s.trim().match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
- if(!m)return null;let a=+m[1],b=+m[2];if(!b)throw Error('Хуваарь 0 байж болохгүй.');
- let g=gcd(a,b);return [a/g,b/g];
-}
+
 function solve(){
  const s=document.getElementById('problem').value.trim(),out=document.getElementById('answer');
  if(!s){out.textContent='Эхлээд бодлогоо бичээрэй.';return}
  try{
   let eq=s.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
   if(eq){let a=+eq[1],b=(eq[2]==='+'?1:-1)*(+eq[3]),c=+eq[4];if(!a)throw Error('x-ийн коэффициент 0 байна.');let x=(c-b)/a;out.textContent=`Алхам 1: ${a}x ${b>=0?'+':'−'} ${Math.abs(b)} = ${c}\nАлхам 2: Тогтмол тоог нөгөө талд шилжүүлнэ.\nАлхам 3: x = (${c} ${b>=0?'−':'+'} ${Math.abs(b)}) ÷ ${a}\nХариу: x = ${Number(x.toFixed(8))}`;return}
-  let abs=s.match(/^\|\s*(-?\d+(?:\.\d+)?)\s*\|$/);if(abs){out.textContent=`Абсолют утга нь тооны 0-ээсх зай.\nХариу: ${Math.abs(+abs[1])}`;return}
+  let abs=s.match(/^\|\s*(-?\d+(?:\.\d+)?)\s*\|$/);if(abs){out.textContent=`Абсолют утга нь тооны 0-ээс алслах зай.\nХариу: ${Math.abs(+abs[1])}`;return}
   let f=s.match(/^\s*(-?\d+)\s*\/\s*(-?\d+)\s*([+-])\s*(-?\d+)\s*\/\s*(-?\d+)\s*$/);
   if(f){let a=+f[1],b=+f[2],c=+f[4],d=+f[5];if(!b||!d)throw Error('Хуваарь 0 байж болохгүй.');let n=a*d+(f[3]==='+'?1:-1)*c*b,den=b*d,g=gcd(n,den);n/=g;den/=g;let dec=n/den;out.textContent=`Ижил хуваарьт оруулна:\n${a}/${b} ${f[3]} ${c}/${d}\n= (${a}×${d} ${f[3]} ${c}×${b}) / (${b}×${d})\n= ${n}/${den}\nХариу: ${n}/${den} = ${Number(dec.toFixed(8))}`;return}
   if(!/^[0-9+\-*/().%\s]+$/.test(s))throw Error('Энэ хувилбар зөвхөн тоон илэрхийлэл, энгийн тэгшитгэл бодно.');
@@ -85,14 +90,41 @@ function solve(){
   out.textContent=`Илэрхийлэл: ${s}\nҮйлдлийн дарааллыг баримталж бодно.\nХариу: ${Number(val.toFixed(10))}`;
  }catch(e){out.textContent='Алдаа: '+e.message}
 }
+
 function checkAnswer(){
  const p=document.getElementById('checkProblem').value.trim(),a=document.getElementById('studentAnswer').value.trim(),r=document.getElementById('checkResult');
  if(!p||!a){r.textContent='Бодлого болон хариугаа хоёуланг нь бичээрэй.';return}
  let expected;
- try{let m=p.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);if(m)expected=(+m[4]-((m[2]==='+'?1:-1)*(+m[3])))/+m[1];else if(/^[0-9+\-*/().%\s]+$/.test(p))expected=Function('"use strict";return ('+p.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')();else {r.textContent='Энэ бодлогын хариуг автоматаар шалгаж чадсангүй.';return}}catch(e){r.textContent='Бодлогыг уншиж чадсангүй.';return}
- let given=Number(a.replace(',','.'));if(!Number.isFinite(given)){r.textContent='Хариугаа тоогоор бичээрэй.';return}
+ try{
+  let m=p.match(/^\s*(-?\d+(?:\.\d+)?)\s*\*?\s*x\s*([+-])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
+  if(m)expected=(+m[4]-((m[2]==='+'?1:-1)*(+m[3])))/+m[1];
+  else if(/^[0-9+\-*/().%\s]+$/.test(p))expected=Function('"use strict";return ('+p.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)')+')')();
+  else {r.textContent='Энэ бодлогын хариуг автоматаар шалгаж чадсангүй.';return}
+ }catch(e){r.textContent='Бодлогыг уншиж чадсангүй.';return}
+ let given=Number(a.replace(',','.'));
+ if(!Number.isFinite(given)){r.textContent='Хариугаа тоогоор бичээрэй.';return}
  r.innerHTML=Math.abs(given-expected)<1e-8?'<span class="good">Зөв байна! Маш сайн! 🎉</span>':'<span class="bad">Одоохондоо буруу байна.</span> Зөв хариу: '+Number(expected.toFixed(8));
 }
-function generate(){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1,op=['+','−','×'][Math.floor(Math.random()*3)];let ans=op==='+'?a+b:op==='−'?a-b:a*b;document.getElementById('practice').textContent=`Бодлого: ${a} ${op} ${b} = ?\nХариугаа “Хариугаа шалгах” хэсэгт бичиж болно. Зөв хариу: ${ans}`}
+
+function generate(){
+ let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;
+ let ops=[{sym:'+',js:'+'},{sym:'−',js:'-'},{sym:'×',js:'*'}];
+ let op=ops[Math.floor(Math.random()*3)];
+ currentPracticeAns = op.js==='+'?a+b : op.js==='-'?a-b : a*b;
+ document.getElementById('practice').textContent=`Бодлого: ${a} ${op.sym} ${b} = ?\n(Бодлого автоматаар “Хариугаа шалгах” хэсэгт орлоо)`;
+ document.getElementById('checkProblem').value = `${a} ${op.js} ${b}`;
+ document.getElementById('studentAnswer').value = '';
+ document.getElementById('checkResult').textContent = 'Хариугаа бичээд шалгаарай.';
+}
+
+function showPracticeAnswer(){
+ const p=document.getElementById('practice');
+ if(currentPracticeAns===null){p.textContent='Эхлээд "Шинэ бодлого" товчийг дарна уу.';return}
+ if(!p.textContent.includes('Зөв хариу:')){
+   p.textContent += `\nЗөв хариу: ${currentPracticeAns}`;
+ }
+}
 </script>
-</body></html>
+</body>
+</html>
+
